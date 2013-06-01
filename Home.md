@@ -1,1 +1,1 @@
-Welcome to the miniboxing-plugin wiki!
+Welcome to the miniboxing-plugin wiki! More information will be added soon!
