@@ -135,7 +135,7 @@ In order to run the miniboxing benchmarks in interpreter-only mode one needs to 
   }
 ```
 The config line needs to contain `exec.jvmflags -> "-Xint"`:
-```
+```scala
         using(sizes) config (exec.independentSamples -> 20, exec.jvmflags -> "-Xint") setUp {
 ```
 And then you can leave the computer crunching numbers for the next day. :)
@@ -178,7 +178,7 @@ acc@acc-vm:~/Workspace/miniboxing-plugin$ sbt clean compile package
 
 
 Now, let us create a small program to use miniboxing on:
-```
+```bash
 acc@acc-vm:~$ cd ~/Workspace
 acc@acc-vm:~/Workspace$ mkdir -p Sandbox
 acc@acc-vm:~/Workspace$ cd Sandbox
@@ -186,7 +186,7 @@ acc@acc-vm:~/Workspace/Sandbox$
 ```
 
 Now use your favorite editor to imput the followning code in a file named `C.scala`:
-```
+```scala
 import miniboxing.plugin.minispec // import the miniboxing annotation
 
 class C[@minispec T](val t: T)
@@ -302,7 +302,7 @@ You probably noticed the calls to `MiniboxConversions.this.box2minibox` and its 
 ```
 
 Finally, let's run a program that is transformed using miniboxing:
-```
+```scala
   import miniboxing.plugin.minispec
 
   class MBme[@minispec U, @minispec V] {
