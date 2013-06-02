@@ -39,7 +39,7 @@ NOTE: This is not an interaction with implicit values but rather with curried ar
      }
 ```
  - the plugin does not specialize nested methods:
-```
+```scala
 class MBL[@minispec T](val head: T, val tail: MBL[T]) {
   def contains(e: T): Boolean = {
     @annotation.tailrec def containsTail(list: MBL[T], e: T): Boolean = // nothing here gets specialized
