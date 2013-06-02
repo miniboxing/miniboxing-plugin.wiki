@@ -6,7 +6,10 @@ The virtual machine distributed comes with Scala 2.10.0 which has a nasty intera
 ```
 cd Workspace/miniboxing-plugin/
 git pull origin wip
-sbt clean compile package test
+sbt clean
+sbt compile 
+sbt package
+sbt test
 ```
  * From then on, you can continue using the virtual machine as normal. Sorry for the complication!
 
