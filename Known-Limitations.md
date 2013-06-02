@@ -11,9 +11,16 @@ This is a list of known limitations of the current plugin. They may be addressed
 ```
  - implicit parameters:
 ```scala
-     class C[@minispec T: Manifest] // use class C[@minispec T](mf: Manifest[T])
-                                    // and explicitly pass the manifest where needed
+     class C[@minispec T: Manifest] {
+       val a = new Array[T](10)
+     }
+     // use class C[@minispec T](mf: Manifest[T])
+     // and explicitly pass the manifest where needed:
+     class C[@minispec T](mf: Manifest[T]) {
+       val a = mf.newArray(10)
+     }     
 ```
+NOTE: This is not an interaction with implicit values but rather with curried type parameters, as in the internal representation, the first `class C` in the code above has a constructor `def <init>()(implicit evidence$1: Manifest[T])`.
  - inheritance does not work yet
 ```scala
      class C[@minispec T]
