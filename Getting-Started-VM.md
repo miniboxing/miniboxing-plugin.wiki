@@ -13,7 +13,7 @@ rm scala.tgz
  * With this upgrade, the miniboxing plugin should work as expected. I apologize for the inconvenience!
 
 ***
-
+=Getting Started
 This guide will quickly explain the basic features installed in the Miniboxing VM and will provide the necessary documentation to get experiments started. To begin, there are several tasks you might be interested in doing:
 
  - reproducing the numbers reported in the [OOPSLA draft paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-03-oopsla-draft.pdf)
