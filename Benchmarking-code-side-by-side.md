@@ -43,9 +43,8 @@ which is exactly what we currently use to test the library implementation (`in t
   def extend_J(): Unit = {
     if (mboxed_eqeq(elemCount_J, size_J)) {
       var pos = 0
-      newarray_J = mbarray_new(2 * size, T_TypeTag).asInstanceOf[Array[Tsp]]// new Array[Tsp](2 * size)
+      newarray_J = mbarray_new(2 * size, T_TypeTag).asInstanceOf[Array[Tsp]]
       while(pos < size_J) {
-        // newarray.asInstanceOf[Array[Tsp]](pos) = array.asInstanceOf[Array[Tsp]](pos)
         mbarray_update_minibox(newarray_J, pos, mbarray_apply_minibox(array_J, pos, T_TypeTag), T_TypeTag)
         pos += 1
       }
