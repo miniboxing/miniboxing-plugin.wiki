@@ -26,9 +26,9 @@ This guide will walk you through each of the steps, with examples and exact comm
 
 A first thing to notice about the benchmarks reported in the [OOPSLA draft paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-03-oopsla-draft.pdf) is that they rely on transformations done by hand based on the miniboxing transformation rules. The reasons for not using the miniboxing plugin are twofold:
  - using files coded by hand gives a much faster turnaround time for exploring new translations
- - the plugin has a limited set of language features it is capable of translating, mainly due to technical reasons. Limiting to these features would have significantly hindered exploration. Of course, as the project matures, more and more language features will be supported, but for now, the transformation is pretty basic, as you can see from the [known limitations page][[Known-Limitations]].
+ - the plugin has a limited set of language features it is capable of translating, mainly due to technical reasons. Limiting to these features would have significantly hindered exploration. Of course, as the project matures, more and more language features will be supported, but for now, the transformation is pretty basic, as you can see from the page on [[Known-Limitations]].
 
-Fortunately, the Scala language is very versatile, allowing users to express both high and low-level features at the same time. This topic is further explored in the [miniboxing prototyping page][Miniboxing-Transformation-Prototyping].
+Fortunately, the Scala language is very versatile, allowing users to express both high and low-level features at the same time. This topic is further explored in the [[Miniboxing-Transformation-Prototyping]] page.
 
 ### Running the Standard Benchmarks
 
