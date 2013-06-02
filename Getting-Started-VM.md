@@ -5,6 +5,7 @@ The virtual machine distributed comes with Scala 2.10.0 which has a very nasty i
  * Run the following commands:
 ```
 wget http://www.scala-lang.org/downloads/distrib/files/scala-2.10.2-RC2.tgz -O scala.tgz
+rm -rf /home/acc/Software/scala-2.10.0
 tar xf scala.tgz 
 mv scala-2.10.2-RC2/ /home/acc/Software/scala-2.10.0
 rm scala.tgz
