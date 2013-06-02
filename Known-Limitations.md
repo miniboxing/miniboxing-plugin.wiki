@@ -20,7 +20,7 @@ This is a list of known limitations of the current plugin. They may be addressed
        val a = mf.newArray(10)
      }     
 ```
-NOTE: This is not an interaction with implicit values but rather with curried type parameters, as in the internal representation, the first `class C` in the code above has a constructor `def <init>()(implicit evidence$1: Manifest[T])`.
+NOTE: This is not an interaction with implicit values but rather with curried arguments, as in the internal representation, the first `class C` in the code above has a constructor `def <init>()(implicit evidence$1: Manifest[T])`.
  - inheritance does not work yet
 ```scala
      class C[@minispec T]
