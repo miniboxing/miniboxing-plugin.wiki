@@ -62,3 +62,30 @@ To work around this, move the inner method outside by hand.
 minibox2box(..., INT) => minibox2int(...)
 ```
 TODO, it's not too hard to implement
+ - code in the constructor is lost:
+```
+$ cat D.scala
+import miniboxing.plugin.minispec
+
+class MBme[@minispec U, @minispec V] {
+  ???
+}
+$ mb-scalac D.scala -Xprint:minibox
+...
+[[syntax trees at end of                   minibox]] // D.scala
+package <empty> {
+  abstract trait MBme[@miniboxing.plugin.minispec U >: Nothing <: Any, @miniboxing.plugin.minispec V >: Nothing <: Any] extends scala.AnyRef {
+    def /*MBme*/$init$(): Unit = {
+      ()
+    }
+  };
+  ...
+  class MBme_LL[Usp >: Nothing <: Any, Vsp >: Nothing <: Any] extends AnyRef with MBme[Usp,Vsp] {
+    def <init>()(): MBme_LL[Usp,Vsp] = {
+      MBme_LL.super.<init>(); // no more ???
+      ()
+    }
+  }
+}
+```
+No workaround yet.
