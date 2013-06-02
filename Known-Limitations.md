@@ -38,3 +38,20 @@ NOTE: This is not an interaction with implicit values but rather with curried ar
        private val t: T = ???       // use val t: T = ??? instead
      }
 ```
+ - the plugin does not specialize nested methods:
+```
+class MBL[@minispec T](val head: T, val tail: MBL[T]) {
+  def contains(e: T): Boolean = {
+    @annotation.tailrec def containsTail(list: MBL[T], e: T): Boolean = // nothing here gets specialized
+      if (list.head == e)
+        true
+      else if (list.tail == null)
+        false
+      else
+        containsTail(list.tail, e)
+
+    containsTail(this, e)
+  }
+}
+```
+To work around this, move the inner method outside by hand.
