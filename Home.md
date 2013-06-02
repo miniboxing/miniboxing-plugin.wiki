@@ -1,6 +1,6 @@
 Welcome to the miniboxing plugin wiki!
 
-*TODO:* Introduction
+Please have a look at the [[Getting-started-VM]] page, which gives an overview of using the miniboxing plugin.
 
 The project consists of multiple parts:
  * [[Miniboxing-plugin]]: The Scala compiler plugin that specializes code
