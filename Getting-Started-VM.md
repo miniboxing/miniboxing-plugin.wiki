@@ -20,7 +20,7 @@ This guide will quickly explain the basic features installed in the Miniboxing V
  - browsing the project in an IDE with the usual Ctrl-click convenience
  - exploring the miniboxing transformation on your own by trying to specialize certain pieces of code and checking the results (or even benchmarking the miniboxed code for your example, why not?)
 
-This guide will walk you through each of the steps, with examples and exact commands. For a more detailed description of the miniboxing project and related projects, please see the (home page of the wiki)[[Home]].
+This guide will walk you through each of the steps, with examples and exact commands. For a more detailed description of the miniboxing project and related projects, please see the [home page of the wiki][Home].
 
 ##Reproducing the Benchmarks
 
@@ -28,7 +28,7 @@ A first thing to notice about the benchmarks reported in the [OOPSLA draft paper
  - using files coded by hand gives a much faster turnaround time for exploring new translations
  - the plugin has a limited set of language features it is capable of translating, mainly due to technical reasons. Limiting to these features would have significantly hindered exploration. Of course, as the project matures, more and more language features will be supported, but for now, the transformation is pretty basic, as you can see from the [known limitations page][Known-limitations].
 
-Fortunately, the Scala language is very versatile, allowing users to express both high and low-level features at the same time. This topic is further explored in the [miniboxing prototyping page][Miniboxing-transformation-prototyping].
+Fortunately, the Scala language is very versatile, allowing users to express both high and low-level features at the same time. This topic is further explored in the [miniboxing prototyping page][Miniboxing-Transformation-Prototyping].
 
 ### Running the Standard Benchmarks
 
