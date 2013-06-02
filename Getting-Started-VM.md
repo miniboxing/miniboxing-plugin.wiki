@@ -343,4 +343,4 @@ find ./miniboxing/benchmarks/minibox/MBResizableArray* -name "*.class" -ls | awk
 mb-scalac -optimize ../miniboxing-plugin/tests/benchmarks/src/miniboxing/benchmarks/minibox/MBList.scala 
 find ./miniboxing/benchmarks/minibox/MBList* -name "*.class" -ls | awk '{total += $7} END {print total}'
 ```
-In our case, these reported 19382 bytes for MBResizableArray and 10900 for MBList, which are slightly below the sizes reported in the paper, 24.5 Kbytes for MBResizableArray and 11.5 Kbytes for MBList.
+In our case, these reported 19382 bytes for MBResizableArray and 10900 for MBList, which are slightly better than the sizes reported in the paper, 24.5 Kbytes for MBResizableArray and 11.5 Kbytes for MBList.
