@@ -63,7 +63,7 @@ minibox2box(..., INT) => minibox2int(...)
 ```
 TODO, it's not too hard to implement
  - code in the constructor is lost:
-```
+```scala
 $ cat D.scala
 import miniboxing.plugin.minispec
 
