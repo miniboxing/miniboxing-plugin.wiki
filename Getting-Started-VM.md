@@ -1,4 +1,4 @@
-### Before you start, Very Important
+### VERY IMPORTANT: Before you start
 The virtual machine distributed comes with Scala 2.10.0 which has a very nasty interaction with the latest version of the miniboxing plugin -- as it ties inside the compiler, which is not under the same strict backwards compatibility requirements. Thus, before you run, you'll need to do the following steps:
  * Boot up the virtual machine until the desktop pops up
  * From the `Miniboxing` directory on the desktop, launch `Terminal (with mb-scalac/mb-scala)
