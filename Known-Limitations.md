@@ -55,3 +55,4 @@ class MBL[@minispec T](val head: T, val tail: MBL[T]) {
 }
 ```
 To work around this, move the inner method outside by hand.
+ - the plugin does not create the classloader-based instantiation code - you need to paste it by hand
