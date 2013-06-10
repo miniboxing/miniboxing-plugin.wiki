@@ -1,4 +1,4 @@
-### VERY IMPORTANT: Installing the right version of Scala
+### VERY IMPORTANT: Installing the right version of the Scala compiler
 Please follow these instructions if the virtual machine you downloaded **does not come with "v.2" or above written under "Demo VM" on the desktop wallpaper**. The problem addressed here only affects the initial version of the virtual machine.
 
 The virtual machine distributed comes with Scala 2.10.0 which has a very nasty interaction with the latest version of the miniboxing plugin, which is compiled against Scala 2.10.3-SNAPSHOT. Normally, this should run correctly due to the backwards and forwards compatibility requirements -- but they only extend to the Scala library, not the compiler, to which the miniboxing plugin runs against. Thus, before you run, you'll need to upgrade the Scala distribution by doing the following steps:
