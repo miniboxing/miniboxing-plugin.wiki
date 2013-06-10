@@ -89,7 +89,7 @@ The size of the tests can be controlled by starting `Eclipse with Miniboxing Pro
     List(1000)
   }
 ```
-The tests can also be enabled and disabled from this file, in order to obtain the exact equivalents in the paper. Please notice that the paper runs examples on 3 million (3000000) elements to eliminate as much of the noise as possible. Also, please keep in mind that the paper benchmarks were executed directly on the bare metal instead of a virtual machine. Finally, the Java distribution may differ: Due to licensing issues, the virtual machine comes with the OpenJDK Java Runtime Environment 1.7.0_09 instead of the Oracle/Sun Java SE Runtime Environment (build 1.6.0_26-b03) used for benchmarking.
+The tests can also be enabled and disabled from this file, in order to obtain the exact equivalents in the paper. Please notice that the paper runs examples on 3 million (3000000) elements to eliminate as much of the noise as possible. Also, please keep in mind that the paper benchmarks were executed directly on the bare metal instead of a virtual machine. Finally, the Java distribution in the virtual machine is different form the one used for the paper benchmarks: Due to licensing issues, the virtual machine comes with the `OpenJDK Java Runtime Environment 1.7.0_09` instead of the `Oracle/Sun Java SE Runtime Environment (build 1.6.0_26-b03)` used for benchmarking.
 
 The first time you execute the benchmarks, the labels probably don't look very familiar. Below is the correspondence between labels in the paper and labels in the benchmarks:
 ```
