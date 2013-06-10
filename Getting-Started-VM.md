@@ -105,13 +105,13 @@ The first time you execute the benchmarks, the labels probably don't look very f
                     multi => Multi Context
                     ideal => monomorphic
        miniboxed dispatch => miniboxing with dispatcher
-  miniboxed dispatch w/cl => miniboxing with dispatcher with runtime support
+  miniboxed dispatch w/cl => miniboxing with dispatcher and runtime support
     miniboxed standard FS => miniboxing full-switching support
     miniboxed standard SS => miniboxing semi-switching support
     miniboxed standard DT => miniboxing decision tree support
     miniboxed standard LI => miniboxing linear if support
     miniboxed standard NI => miniboxing non-inlining full-switch support
-  miniboxed standard w/cl => miniboxing full-switching with runtime support
+  miniboxed standard w/cl => miniboxing full-switching and runtime support
               specialized => specialization
                   generic => generic
          MBResizableArray => ArrayBuffer
