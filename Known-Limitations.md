@@ -38,7 +38,7 @@ NOTE: This is not an interaction with implicit values but rather with curried ar
        private val t: T = ???       // use val t: T = ??? instead
      }
 ```
- - the plugin does not specialize nested methods:
+ - the plugin does not specialize nested methods* (see [#22](https://github.com/miniboxing/miniboxing-plugin/issues/22))
 ```scala
 class MBL[@minispec T](val head: T, val tail: MBL[T]) {
   def contains(e: T): Boolean = {
