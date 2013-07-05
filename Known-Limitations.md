@@ -1,6 +1,6 @@
 This is a list of known limitations of the current (as of 1 July 2013) plugin. The ones marked with * have been addressed in the meantime:
 
- - specialized fields in the constructor* (see also #16)
+ - specialized fields in the constructor* (see also [#16](https://github.com/miniboxing/miniboxing-plugin/issues/16))
 ```scala
      class C[@minispec T](t: T)     // use (val t: T) instead
 ```
@@ -27,12 +27,12 @@ NOTE: This is not an interaction with implicit values but rather with curried ar
      class D[@minispec T] extends [C] 
      // currently, there is no way around this limitation
 ```
- - instantiating types with refinements (#21)
+ - instantiating types with refinements ([#21](https://github.com/miniboxing/miniboxing-plugin/issues/21))
 ```scala
      class C[@minispec T]
      new C { def foo = 1 } // not supported
 ```
- - private values are not supported* (see also #16)
+ - private values are not supported* (see also [#16](https://github.com/miniboxing/miniboxing-plugin/issues/16))
 ```scala
      class C[@minispec T] {
        private val t: T = ???       // use val t: T = ??? instead
