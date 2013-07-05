@@ -1,15 +1,15 @@
-This is a list of known limitations of the current plugin. They may be addressed in future versions:
+This is a list of known limitations of the current (as of 1 July 2013) plugin. The ones marked with * have been addressed in the meantime:
 
- - specialized fields in the constructor
+ - specialized fields in the constructor*
 ```scala
      class C[@minispec T](t: T)     // use (val t: T) instead
 ```
- - curried parameters: 
+ - curried parameters*
 ```scala
      def foo(x: X)(y: Y)(z: Z)      // use (x: X, y: Y: z: Z) instead
      class C(x: X)(y: Y)(z: Z)      // same
 ```
- - implicit parameters:
+ - implicit parameters*
 ```scala
      class C[@minispec T: Manifest] {
        val a = new Array[T](10)
@@ -21,7 +21,7 @@ This is a list of known limitations of the current plugin. They may be addressed
      }     
 ```
 NOTE: This is not an interaction with implicit values but rather with curried arguments, as in the internal representation, the first `class C` in the code above has a constructor `def <init>()(implicit evidence$1: Manifest[T])`.
- - inheritance does not work yet
+ - inheritance does not work yet*
 ```scala
      class C[@minispec T]
      class D[@minispec T] extends [C] 
