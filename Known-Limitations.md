@@ -56,7 +56,7 @@ class MBL[@minispec T](val head: T, val tail: MBL[T]) {
 ```
 To work around this, move the inner method outside by hand.
  - the plugin does not create the classloader-based instantiation code - you need to paste it by hand
- - the plugin does not support the `@tailrec` annotation. The tailrec transformation will still kick in even without the annotation. Still adding `@tailred` to miniboxed code will blow up in the tail call transformation, since member duplication adds incorrect `@tailrec` annotations on members that are not actually performing tail calls, resulting in error messages from the transformation. Workaround: don't mark your tail recursive calls with `@tailrec` - they will still be tail-transformed, no worries.
+ - <del>the plugin does not support the `@tailrec` annotation.</del> (works in latest version) The tailrec transformation will still kick in even without the annotation. Still adding `@tailred` to miniboxed code will blow up in the tail call transformation, since member duplication adds incorrect `@tailrec` annotations on members that are not actually performing tail calls, resulting in error messages from the transformation. Workaround: don't mark your tail recursive calls with `@tailrec` - they will still be tail-transformed, no worries.
  - does not rewire to shortcuts:
 ```scala
 minibox2box(..., INT) => minibox2int(...)
