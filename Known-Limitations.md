@@ -1,15 +1,15 @@
-This is a list of known limitations of the current (as of 1 July 2013) plugin. The ones marked with * have been addressed in the meantime:
+This is a list of known limitations of the current (as of 1 July 2013) plugin:
 
  - specialized fields in the constructor* (see also [#16](https://github.com/miniboxing/miniboxing-plugin/issues/16))
 ```scala
      class C[@minispec T](t: T)     // use (val t: T) instead
 ```
- - curried parameters*
+ - <del>curried parameters</del> (works in latest version)
 ```scala
      def foo(x: X)(y: Y)(z: Z)      // use (x: X, y: Y: z: Z) instead
      class C(x: X)(y: Y)(z: Z)      // same
 ```
- - implicit parameters*
+ - <del>implicit parameters</del> (works in latest version)
 ```scala
      class C[@minispec T: Manifest] {
        val a = new Array[T](10)
@@ -21,24 +21,24 @@ This is a list of known limitations of the current (as of 1 July 2013) plugin. T
      }     
 ```
 NOTE: This is not an interaction with implicit values but rather with curried arguments, as in the internal representation, the first `class C` in the code above has a constructor `def <init>()(implicit evidence$1: Manifest[T])`.
- - inheritance does not work yet*
+ - <del>inheritance does not work yet</del> (works in latest version)
 ```scala
      class C[@minispec T]
      class D[@minispec T] extends [C] 
      // currently, there is no way around this limitation
 ```
- - instantiating types with refinements ([#21](https://github.com/miniboxing/miniboxing-plugin/issues/21))
+ - <del>instantiating types with refinements</del> (works in latest version - [#21](https://github.com/miniboxing/miniboxing-plugin/issues/21))
 ```scala
      class C[@minispec T]
      new C { def foo = 1 } // not supported
 ```
- - private values are not supported* (see also [#16](https://github.com/miniboxing/miniboxing-plugin/issues/16))
+ - <del>private values are not supported</del> (nice error message in latest version -- see also [#16](https://github.com/miniboxing/miniboxing-plugin/issues/16))
 ```scala
      class C[@minispec T] {
        private val t: T = ???       // use val t: T = ??? instead
      }
 ```
- - the plugin does not specialize nested methods* (see [#22](https://github.com/miniboxing/miniboxing-plugin/issues/22))
+ - <del>the plugin does not specialize nested methods</del> (partially works in latest version -- see [#22](https://github.com/miniboxing/miniboxing-plugin/issues/22))
 ```scala
 class MBL[@minispec T](val head: T, val tail: MBL[T]) {
   def contains(e: T): Boolean = {
