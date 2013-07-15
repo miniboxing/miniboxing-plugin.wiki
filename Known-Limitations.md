@@ -1,6 +1,6 @@
 This is a list of known limitations of the current (as of 1 July 2013) plugin:
 
- - specialized fields in the constructor* (see also [#16](https://github.com/miniboxing/miniboxing-plugin/issues/16))
+ - <del>specialized fields in the constructor</del> (works in latest version) (see also [#16](https://github.com/miniboxing/miniboxing-plugin/issues/16))
 ```scala
      class C[@minispec T](t: T)     // use (val t: T) instead
 ```
