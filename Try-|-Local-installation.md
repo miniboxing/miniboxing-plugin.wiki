@@ -114,9 +114,9 @@ $ echo "export MINIBOXING_PATH=`pwd`" >> ~/.bashrc
 $ echo export PATH=`pwd`':$PATH' >> ~/.bashrc
 $ source ~/.bashrc
 ```
-Now, running `mb-scalac -Xshow-phases` should say:
+Now, running `mb-scalac -Xshow-phases` in any directory should say:
 ```bash
-mbtest@sun-laptop:~/miniboxing-plugin$ mb-scalac -Xshow-phases
+$ mb-scalac -Xshow-phases
              phase name  id  description
              ----------  --  -----------
                     ...  ..  ...
