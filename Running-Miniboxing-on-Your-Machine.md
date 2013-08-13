@@ -37,8 +37,6 @@ downloading http://repo1.maven.org/maven2/org/scala-lang/scala-compiler/2.9.1/sc
 ```
 Use `Ctrl-D` or the `exit` command to close down sbt.
 
-[Back to top](#)
-
 ## Cloning the Miniboxing Repository
 
 The miniboxing repository is available on [github](https://github.com/miniboxing/miniboxing-plugin) and you can either fork it or just clone the main repository. The main branches are:
@@ -91,11 +89,7 @@ Okay, if you see `[success]` there, it passed all tests. :)
 
 To run the benchmarks, refer to the [Reproducing the benchmarks](https://github.com/miniboxing/miniboxing-plugin/wiki/Getting-Started-VM#reproducing-the-benchmarks) chapter.
 
-[Back to top](#)
-
 ## Install Scala and Set Paths (optional)
 
 This allows you to compile programs with the miniboxing plugin. 
 **TODO**
-
-[Back to top](#)
