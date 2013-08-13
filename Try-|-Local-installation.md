@@ -6,7 +6,7 @@ There are several steps that need to be done:
 * [Install scala and set paths (optional, allows you to compile your files with the miniboxing plugin)](#install-scala-and-set-paths-optional)
 * [Load the miniboxing project in Eclipse (optional, allows you to browse the source code inside an IDE)](#load-the-miniboxing-project-in-eclipse-optional)
 
-## Installing Sbt
+### Installing Sbt
 [Sbt](http://scala-sbt.org/) (which stands for simple build tool) is the equivalent of [Maven](http://maven.apache.org/) in the Scala world. The instructions on downloading it and installing it are [available here](http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html). You can install either version 0.12.x or 0.13.x, either way, the correct version for each of the projects will be downloaded automatically.
 
 Quick and dirty sbt 0.13.0 install:
@@ -38,7 +38,7 @@ downloading http://repo1.maven.org/maven2/org/scala-lang/scala-compiler/2.9.1/sc
 ```
 Use `Ctrl-D` or the `exit` command to close down sbt.
 
-## Cloning the Miniboxing Repository
+### Cloning the Miniboxing Repository
 
 The miniboxing repository is available on [github](https://github.com/miniboxing/miniboxing-plugin) and you can either fork it or just clone the main repository. The main branches are:
  * `master` keeps a stable version of the plugin, and is usually a bit behind
@@ -86,7 +86,7 @@ Okay, if you see `[success]` there, it passed all tests. :)
 
 To run the benchmarks, refer to the [Reproducing the benchmarks](Running-|-Benchmark-Numbers) chapter.
 
-## Install Scala and Set Paths (optional)
+### Install Scala and Set Paths (optional)
 
 Setting up Scala allows you to compile your own programs with the miniboxing plugin.
 First, download the latest Scala 2.10 release (choose the first 2.10 release that ends in .tgz [from here](http://www.scala-lang.org/files/archive/nightly/distributions/)):
@@ -126,7 +126,7 @@ $ mb-scalac -Xshow-phases
 
 For trying out the miniboxing plugin, see [this page](Running-|-Running-the-Plugin).
 
-## Load the Miniboxing Project in Eclipse (optional)
+### Load the Miniboxing Project in Eclipse (optional)
 
 Loading the miniboxing project in Eclipse allows you to browse the source code of the project using an IDE.
 * You will need an Eclipse installation with the ScalaIDE plugin. The easiest way to get it is to download [the ScalaIDE bundle for Scala 2.10](http://scala-ide.org/download/sdk.html).
