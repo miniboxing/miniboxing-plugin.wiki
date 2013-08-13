@@ -89,9 +89,14 @@ To run the benchmarks, refer to the [Reproducing the benchmarks](Running-|-Bench
 ## Install Scala and Set Paths (optional)
 
 Setting up Scala allows you to compile your own programs with the miniboxing plugin. 
-**TODO**
 
 ## Load the Miniboxing Project in Eclipse (optional)
 
 Loading the miniboxing project in Eclipse allows you to browse the source code of the project using an IDE.
-**TODO**
+* You will need an Eclipse installation with the ScalaIDE for Scala 2.10 plugin. The easiest way to get it is to download [the ScalaIDE bundle for Scala 2.10](http://scala-ide.org/download/sdk.html).
+* Then run `sbt eclipse` in the console:
+```bash
+```
+* Finally, load up Eclipse and go to `File` > `Import...` > `Existing Projects into Workspace` and point Eclipse to the `miniboxing-plugin` directory. Then load all projects. 
+
+For more details on exploring the projects, see [this page](Running-|-Exploring-in-Eclipse).
