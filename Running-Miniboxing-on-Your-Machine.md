@@ -1,9 +1,11 @@
 This guide will walk you through installing and running the miniboxing plugin on your machine.
 
 There are several steps that need to be done:
-* [Install sbt and compile miniboxing]()
-* [Clone the miniboxing repository on your machine]()
-* [Install scala and set paths (optional, allows you to compile your files with the miniboxing plugin)]()
+* [Install sbt and compile miniboxing](#installing-sbt)
+* [Clone the miniboxing repository on your machine](#cloning-the-miniboxing-repository)
+* [Install scala and set paths (optional, allows you to compile your files with the miniboxing plugin)](#install-scala-and-set-paths-optional)
+
+[Jump back to top](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-Miniboxing-on-Your-Machine)
 
 ## Installing sbt
 Sbt (which stands for simple build tool) is the equivalent of maven in the Scala world. The instructions on downloading it and installing it are [available here](http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html). You can install either version 0.12.x or 0.13.x, as you wish.
@@ -89,7 +91,11 @@ Okay, if you see `[success]` there, it passed all tests. :)
 
 To run the benchmarks, refer to the [Reproducing the benchmarks](https://github.com/miniboxing/miniboxing-plugin/wiki/Getting-Started-VM#reproducing-the-benchmarks) chapter.
 
+[Jump back to top](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-Miniboxing-on-Your-Machine)
+
 ## Install Scala and Set Paths (optional)
 
 This allows you to compile programs with the miniboxing plugin. 
 **TODO**
+
+[Jump back to top](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-Miniboxing-on-Your-Machine)
