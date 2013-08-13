@@ -1,4 +1,4 @@
-Exploring different designs for the miniboxing transformation is the key to ensuring the optimality of the resulting miniboxed code. This page will explore the Scala compiler features that allowed us to explore many aspects of the miniboxing transformation without the need to code a full language translation form the beginning.
+Exploring different designs for the miniboxing transformation is the key to ensuring the optimality of the resulting miniboxed code. This page will highlight the Scala compiler features that allowed us to explore many aspects of the miniboxing transformation without the need to code a full language translation form the beginning.
 
 The internal AST representation of the Scala code as it is transformed by each compiler phase, one of which is miniboxing, is actually very close to Scala source code. It becomes harder to read due to the verbose nature of AST nodes after name resolution and typechecking, but in most cases the correspondence between Scala code and the AST can still be followed. To see examples of how to run miniboxing on your own code and check the output of different phases, please have a look at the [[Getting-Started-VM]] page.
 
@@ -18,7 +18,7 @@ Will actually be transformed by the Scala compiler to three members:
 
 ```scala
   class C[T] {
-    // explicit constructor omitted
+    // explicit class constructor omitted
     private[this] var _c: T = ???
     def c: T = _c          // getter for the _c field
     def c_=(t: T) = _c = t // setter for the _c field
