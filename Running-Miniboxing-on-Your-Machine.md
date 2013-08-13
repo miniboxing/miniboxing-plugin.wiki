@@ -1,1 +1,0 @@
-Please see the [Running | Installing](Running-|-Installing) page.
