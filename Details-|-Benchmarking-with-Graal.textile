@@ -106,6 +106,38 @@ Bootstrapping Graal................................ in 75502 ms
 ```
 Don't worry about the time Graal takes to bootstrap, that's expected and does not count towards the benchmark times. The labels and details about the benchmarking are described [in the benchmarks page](Running-|-Benchmark-Numbers).
 
-You may get a crash in the Graal compiler, unless this has been fixed: http://mail.openjdk.java.net/pipermail/graal-dev/2013-August/000723.html. **TODO** How to avoid it.
+You can make the Graal compiler crash by enabling a single line:
+```bash
+$ cd miniboxing-plugin
+$ nano tests/benchmarks/src/miniboxing/benchmarks/launch/tests/HardcodedMiniboxingSimpleTestFS.scala
+uncomment line 218:
+          // Doing this will crash Graal with the following stack trace:
+          array_find(array_reverse(array_insert()))
+          //  scope: Compiling.GraalCompiler.FrontEnd.HighTier.Lowering (BEFORE_GUARDS).IncrementalCanonicalizer.Lowering iteration 0.Schedule.InterceptException
+          //  Exception occurred in scope: Compiling.GraalCompiler.FrontEnd.HighTier.Lowering (BEFORE_GUARDS).IncrementalCanonicalizer.Lowering iteration 0.Schedule.InterceptException
 
+```
+The stack trace should be:
+```
+          //  scope: Compiling.GraalCompiler.FrontEnd.HighTier.Lowering (BEFORE_GUARDS).IncrementalCanonicalizer.Lowering iteration 0.Schedule.InterceptException
+          //  Exception occurred in scope: Compiling.GraalCompiler.FrontEnd.HighTier.Lowering (BEFORE_GUARDS).IncrementalCanonicalizer.Lowering iteration 0.Schedule.InterceptException
+          //  Context obj java.lang.NullPointerException
+          //  Context obj com.oracle.graal.phases.schedule.SchedulePhase@18f01d41
+          //  Context obj com.oracle.graal.phases.common.LoweringPhase$Round@1f64f1b4
+          //  Context obj com.oracle.graal.phases.common.IncrementalCanonicalizerPhase@faa7860
+          //  Context obj com.oracle.graal.phases.common.LoweringPhase@b0ba210
+          //  Context obj com.oracle.graal.compiler.phases.HighTier@1309bc25
+          //  Context obj StructuredGraph:36901{HotSpotMethod<MBResizableArray_class_J.contains_J(long, byte)>}
+          //  Use -G:+DumpOnError to enable dumping of graphs on this error
+          //  Context obj com.oracle.graal.hotspot.amd64.AMD64HotSpotRuntime@2bd816a1
+          //  Context obj DebugDumpScope[3387]
+          //  java.lang.NullPointerException
+          //    at com.oracle.graal.nodes.cfg.ControlFlowGraph.commonDominator(ControlFlowGraph.java:338)
+          //    at com.oracle.graal.phases.schedule.SchedulePhase$CommonDominatorBlockClosure.apply(SchedulePhase.java:658)
+          //    at com.oracle.graal.phases.schedule.SchedulePhase.blocksForUsage(SchedulePhase.java:781)
+          //    at com.oracle.graal.phases.schedule.SchedulePhase.latestBlock(SchedulePhase.java:628)
+          //    at com.oracle.graal.phases.schedule.SchedulePhase.assignBlockToNode(SchedulePhase.java:477)
+          //    at com.oracle.graal.phases.schedule.SchedulePhase.assignBlockToNodes(SchedulePhase.java:445)
+          //    at com.oracle.graal.phases.schedule.SchedulePhase.run(SchedulePhase.java:345)
+```
 Btw, the entire benchmark should take around 6 hours.
