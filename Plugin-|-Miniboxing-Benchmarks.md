@@ -1,5 +1,7 @@
 **TODO** More information may be added later.
 
+Source location: [tests/benchmarks](https://github.com/miniboxing/miniboxing-plugin/tree/wip/tests/benchmarks/src/miniboxing/benchmarks)
+
 The following resources are available:
  * [paper explains the runtime system in detail](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-07-oopsla-preprint.pdf)
  * [browsing the benchmarks source code](https://github.com/miniboxing/miniboxing-plugin/tree/wip/tests/benchmarks/src/miniboxing/benchmarks)
