@@ -1,10 +1,10 @@
 To benchmark run the miniboxing benchmarks Graal, you will need to perform 5 steps:
 
-* [Install miniboxing on your machine]()
-* [Install the new scalameter snapshot]()
-* [Switch to the `wip-jvm` branch]()
-* [Update the Graal and benchmarks to handle miniboxing]()
-* [Run the benchmarks]()
+* [Install miniboxing on your machine](#installing-miniboxing-on-your-machine)
+* [Install the new scalameter snapshot](#installing-the-new-scalameter-snapshot)
+* [Switch to the `wip-jvm` branch](#switching-to-the-wip-jvm-branch)
+* [Update the Graal and benchmarks to handle miniboxing](#update-the-graal-instalation-and-the-benchmarks)
+* [Run the benchmarks](#running-the-benchmarks)
 
 The last two steps will be presented in detail.
 
