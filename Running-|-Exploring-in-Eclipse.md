@@ -1,7 +1,6 @@
 * In the [Miniboxing Virtual Machine](Try-|-Virtual-Machine):
 If you followed the explanation so far, it is likely that you already fired up Eclipse and had a look at the benchmarks source code. You might have even Control-clicked around. For your convenience, the Eclipse projects contain sources for the libraries too, including, but not limited to: the Scala compiler and library source code, scalameter and asm bytecode generation. Just Control-click around.
-
- * In the [local installation](Try-|-Local-installation):
+* In the [local installation](Try-|-Local-installation):
 You should have installed Eclipse with the Scala IDE on your machine and loaded the project up, if not, see the [local installation](Try-|-Local-installation) page.
 
 The project structure mimics the different components of the program is explained in the [README file](https://github.com/miniboxing/miniboxing-plugin/blob/wip/README.md).
