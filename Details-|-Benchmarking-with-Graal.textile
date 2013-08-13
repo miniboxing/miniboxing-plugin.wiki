@@ -8,12 +8,12 @@ To benchmark run the miniboxing benchmarks Graal, you will need to perform 5 ste
 
 The last two steps will be presented in detail.
 
-### Installing Miniboxing on Your Machine
+## Installing Miniboxing on Your Machine
 To install miniboxing on your machine, see the [instructions in the installing page](Try-|-Local-installation).
 
 **Note:** Attempting to compile the `wip-jvm` branch before installing scalameter will fail.
 
-### Installing the new Scalameter Snapshot
+## Installing the new Scalameter Snapshot
 This is a temporary step until the necessary change (namely [this pull request](https://github.com/axel22/scalameter/pull/19)) is accepted and the updated artifact is published.
 
 Clone scalameter and compile it:
@@ -31,7 +31,7 @@ $ sbt publish-local
 ```
 Okay, that means the new scalameter compiled and is visible to the miniboxing project.
 
-### Switching to the `wip-jvm` Branch
+## Switching to the `wip-jvm` Branch
 Now back to the miniboxing project, where we need to checkout another branch and compile it (it does not compile unless the patched scalameter is available locally):
 ```bash
 $ cd ..
@@ -46,7 +46,7 @@ $ sbt update compile package test
 
 Okay, now we have miniboxing compiled and ready to run benchmarks on Grall. Now to install Graal.
 
-### Updating the Graal Instalation and the Benchmarks
+## Updating the Graal Instalation and the Benchmarks
 To install Graal, first follow the [instructions on its wiki](https://wiki.openjdk.java.net/display/Graal/Instructions). Once Graal is installed, you will need simulate the `java` command:
 ```bash
 $ cd graal
@@ -88,7 +88,7 @@ And now comment the lines following `HotSpot`, uncomment the lines following `Gr
 ```
 This should do it.
 
-### Running the Graal Benchmarks
+## Running the Graal Benchmarks
 To run the benchmarks do:
 ```bash
 $ sbt miniboxing-benchmarks/run
