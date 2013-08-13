@@ -88,7 +88,7 @@ And now comment the lines following `HotSpot`, uncomment the lines following `Gr
 ```
 This should do it.
 
-## Running the benchmarks
+## Running the Graal Benchmarks
 To run the benchmarks do:
 ```bash
 $ sbt miniboxing-benchmarks/run
