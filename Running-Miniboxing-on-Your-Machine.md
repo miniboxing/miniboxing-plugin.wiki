@@ -50,10 +50,6 @@ The command to clone the main repository in read-only mode is:
 ```bash
 $ git clone git@github.com:miniboxing/miniboxing-plugin.git -b wip
 ```
-For the Graal benchmarks, the command is:
-```bash
-$ git clone git@github.com:miniboxing/miniboxing-plugin.git -b wip-jvm
-```
 
 Now, let's compile the project and make sure tests pass:
 ```bash
