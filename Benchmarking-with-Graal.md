@@ -47,9 +47,11 @@ $ sbt update compile package test
 Okay, now we have miniboxing compiled and ready to run benchmarks on Grall. Now to install Graal.
 
 ## Update the Graal Instalation and the Benchmarks
-To install Graal, first follow the [instructions on its wiki](https://wiki.openjdk.java.net/display/Graal/Instructions). Once Graal is installed, you will need to make a small change:
+To install Graal, first follow the [instructions on its wiki](https://wiki.openjdk.java.net/display/Graal/Instructions). Once Graal is installed, you will need simulate the `java` command:
 ```bash
 $ cd graal
+$ mkdir bin
+$ cd bin
 $ echo '#!/bin/bash' >> java
 $ echo 'cd '`pwd`'/../' >> java
 $ echo './mx.sh vm $@' >> java
