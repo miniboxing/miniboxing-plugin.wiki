@@ -1,9 +1,9 @@
 This guide will walk you through installing and running the miniboxing plugin on your machine.
 
 There are several steps that need to be done:
-1. Install sbt and compile miniboxing
-2. Clone the miniboxing repository on your machine
-3. Install scala and set paths (optional, allows you to compile your files with the miniboxing plugin)
+* [Install sbt and compile miniboxing]()
+* [Clone the miniboxing repository on your machine]()
+* [Install scala and set paths (optional, allows you to compile your files with the miniboxing plugin)]()
 
 ## Installing sbt
 Sbt (which stands for simple build tool) is the equivalent of maven in the Scala world. The instructions on downloading it and installing it are [available here](http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html). You can install either version 0.12.x or 0.13.x, as you wish.
