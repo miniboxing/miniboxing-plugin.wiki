@@ -6,10 +6,10 @@ There are several steps that need to be done:
 * [Install scala and set paths (optional, allows you to compile your files with the miniboxing plugin)](#install-scala-and-set-paths-optional)
 * [Load the miniboxing project in Eclipse (optional, allows you to browse the source code inside an IDE)](#load-the-miniboxing-project-in-eclipse-optional)
 
-## Installing sbt
-Sbt (which stands for simple build tool) is the equivalent of maven in the Scala world. The instructions on downloading it and installing it are [available here](http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html). You can install either version 0.12.x or 0.13.x, as you wish.
+## Installing Sbt
+[Sbt](http://scala-sbt.org/) (which stands for simple build tool) is the equivalent of [Maven](http://maven.apache.org/) in the Scala world. The instructions on downloading it and installing it are [available here](http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html). You can install either version 0.12.x or 0.13.x, either way, the correct version for each of the projects will be downloaded automatically.
 
-Quick and dirty sbt install:
+Quick and dirty sbt 0.13.0 install:
 ```bash
 $ wget http://repo.scala-sbt.org/scalasbt/sbt-native-packages/org/scala-sbt/sbt
 $ unzip sbt.zip 
@@ -41,7 +41,7 @@ Use `Ctrl-D` or the `exit` command to close down sbt.
 ## Cloning the Miniboxing Repository
 
 The miniboxing repository is available on [github](https://github.com/miniboxing/miniboxing-plugin) and you can either fork it or just clone the main repository. The main branches are:
- * `master` keeps a stable version of the plugin, and is usually behind development
+ * `master` keeps a stable version of the plugin, and is usually a bit behind
  * `wip` is the main development branch
  * `wip-<topic>` are development branches for specific purposes (example: `wip-jvm` is meant for development on different Java Virtual Machines)
 
