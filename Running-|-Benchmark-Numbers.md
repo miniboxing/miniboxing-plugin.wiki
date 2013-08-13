@@ -2,7 +2,7 @@ A first thing to notice about the benchmarks reported in the [OOPSLA paper](http
  - using files coded by hand gives a much faster turnaround time for exploring new translations
  - the plugin has a limited set of language features it is capable of translating, mainly due to technical reasons. Limiting to these features would have significantly hindered exploration. Of course, as the project matures, more and more language features will be supported, but for now, the transformation is pretty basic, as you can see from the page on [[Known-Limitations]].
 
-Fortunately, the Scala language is very versatile, allowing users to express both high and low-level features at the same time. This topic is further explored in the [transformation prototyping](wiki/Details-|-Miniboxing-Transformation-Prototyping) page.
+Fortunately, the Scala language is very versatile, allowing users to express both high and low-level features at the same time. This topic is further explored in the [transformation prototyping](Details-|-Miniboxing-Transformation-Prototyping) page.
 
 ### Running the Standard Benchmarks
 
