@@ -1,1 +1,0 @@
-Please see the [virtual machine description](Miniboxing-Virtual-Machine) page.
