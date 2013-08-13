@@ -104,7 +104,7 @@ Bootstrapping Graal................................ in 75502 ms
                      ideal.array.insert :  Parameters(size -> 1000000):   10.08445  Parameters(size -> 2000000):   12.55962  Parameters(size -> 3000000):   23.48103  
 ...
 ```
-Don't worry about the time Graal takes to bootstrap, that's expected and does not count towards the benchmark times. The result interpretation is [given in this page](https://github.com/miniboxing/miniboxing-plugin/wiki/Getting-Started-VM#reproducing-the-benchmarks).
+Don't worry about the time Graal takes to bootstrap, that's expected and does not count towards the benchmark times. The labels and details about the benchmarking are described [in the benchmarks page](Running-|-Benchmark-Numbers).
 
 You may get a crash in the Graal compiler, unless this has been fixed: http://mail.openjdk.java.net/pipermail/graal-dev/2013-August/000723.html. **TODO** How to avoid it.
 
