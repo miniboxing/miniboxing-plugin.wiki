@@ -6,8 +6,8 @@ The classloader consists of two parts:
 
 The following resources are available:
  * [paper explains the runtime system in detail](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-07-oopsla-preprint.pdf)
- * [classloader benchmarks for the paper](https://github.com/miniboxing/miniboxing-plugin/tree/wip/tests/classloader-bench)
  * [classloader source code](https://github.com/miniboxing/miniboxing-plugin/blob/wip/components/classloader/src/miniboxing/classloader/MiniboxingClassLoader.scala)
  * [classloader tests](https://github.com/miniboxing/miniboxing-plugin/tree/wip/components/classloader/test/miniboxing/classloader/test)
+ * [classloader benchmarks for the paper](https://github.com/miniboxing/miniboxing-plugin/tree/wip/tests/classloader-bench)
  * [optimization components in the classloader](https://github.com/miniboxing/miniboxing-plugin/tree/wip/components/classloader/src/miniboxing/tools/asm)
  * [Miguel's page on the new backend](http://magarciaepfl.github.io/scala/)
