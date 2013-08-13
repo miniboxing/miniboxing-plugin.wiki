@@ -4,6 +4,7 @@ There are several steps that need to be done:
 * [Install sbt and compile miniboxing](#installing-sbt)
 * [Clone the miniboxing repository on your machine](#cloning-the-miniboxing-repository)
 * [Install scala and set paths (optional, allows you to compile your files with the miniboxing plugin)](#install-scala-and-set-paths-optional)
+* [Load the miniboxing project in Eclipse (optional, allows you to browse the source code inside an IDE)](#load-the-miniboxing-project-in-eclipse-optional)
 
 ## Installing sbt
 Sbt (which stands for simple build tool) is the equivalent of maven in the Scala world. The instructions on downloading it and installing it are [available here](http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html). You can install either version 0.12.x or 0.13.x, as you wish.
@@ -87,5 +88,10 @@ To run the benchmarks, refer to the [Reproducing the benchmarks](https://github.
 
 ## Install Scala and Set Paths (optional)
 
-This allows you to compile programs with the miniboxing plugin. 
+Setting up Scala allows you to compile your own programs with the miniboxing plugin. 
+**TODO**
+
+## Load the Miniboxing Project in Eclipse (optional)
+
+Loading the miniboxing project in Eclipse allows you to browse the source code of the project using an IDE.
 **TODO**
