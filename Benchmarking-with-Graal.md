@@ -90,5 +90,20 @@ This should do it.
 To run the benchmarks do:
 ```bash
 $ sbt miniboxing-benchmarks/run
+Detected sbt version 0.12.2
+[info] Loading project definition from /home/mbtest/miniboxing-plugin/project
+[info] Set current project to miniboxing (in build file:/home/mbtest/miniboxing-plugin/)
+[warn] Potentially incompatible versions of dependencies of {file:/home/mbtest/miniboxing-plugin/}miniboxing-benchmarks:
+[warn]    org.scala-lang: 2.10.3-SNAPSHOT, 2.10.1, 2.10.0
+[info] Compiling 1 Scala source to /home/mbtest/miniboxing-plugin/tests/benchmarks/target/scala-2.10/classes...
+[info] Running miniboxing.benchmarks.launch.BenchmarkingTest 
+Bootstrapping Graal................................ in 61972 ms
+Bootstrapping Graal................................ in 75502 ms
+                     ideal.array.insert :  Parameters(size -> 1000000):   10.08445  Parameters(size -> 2000000):   12.55962  Parameters(size -> 3000000):   23.48103  
+...
 ```
-The benchmarks are now running on Graal. The entire benchmark should take around 6 hours. The result interpretation is [given in this page](https://github.com/miniboxing/miniboxing-plugin/wiki/Getting-Started-VM#reproducing-the-benchmarks).
+Don't worry about the time Graal takes to bootstrap, that's expected and does not count towards the benchmark times. The result interpretation is [given in this page](https://github.com/miniboxing/miniboxing-plugin/wiki/Getting-Started-VM#reproducing-the-benchmarks).
+
+You may get a crash in the Graal compiler, unless this has been fixed: http://mail.openjdk.java.net/pipermail/graal-dev/2013-August/000723.html. **TODO** How to avoid it.
+
+Btw, the entire benchmark should take around 6 hours.
