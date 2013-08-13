@@ -113,3 +113,6 @@ The config line needs to contain `exec.jvmflags -> "-Xint"`:
         using(sizes) config (exec.independentSamples -> 20, exec.jvmflags -> "-Xint") setUp {
 ```
 And then you can leave the computer crunching numbers for the next day. :)
+
+### Running the Graal Benchmarks
+The Graal benchmarks are only available for [local installations](Try-|-Local-installation). See the [Graal benchmark instructions](Details-|-Benchmarking-with-Graal) page for more details.
