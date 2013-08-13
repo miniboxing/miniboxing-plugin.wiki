@@ -2,9 +2,7 @@ The classloader consists of two parts:
  * the specializing classloader
  * the asm-based optimization phases developed by Miguel for the new scalac backend
 
-**Source location: [components/classloader](https://github.com/miniboxing/miniboxing-plugin/tree/wip/components/classloader)**
-
-**TODO** More information may be added later.
+Source location: [components/classloader](https://github.com/miniboxing/miniboxing-plugin/tree/wip/components/classloader)
 
 The following resources are available:
  * [a paper that explains the classloader](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-07-oopsla-preprint.pdf)
