@@ -9,7 +9,7 @@ There are several steps that need to be done:
 Sbt (which stands for simple build tool) is the equivalent of maven in the Scala world. The instructions on downloading it and installing it are [available here](http://www.scala-sbt.org/release/docs/Getting-Started/Setup.html). You can install either version 0.12.x or 0.13.x, as you wish.
 
 Quick and dirty sbt install:
-```
+```bash
 $ wget http://repo.scala-sbt.org/scalasbt/sbt-native-packages/org/scala-sbt/sbt
 $ unzip sbt.zip 
 $ echo 'PATH=sbt/bin:$PATH' >> ~/.bashrc 
@@ -17,7 +17,7 @@ $ source ~/.bashrc
 ```
 
 Now invoke sbt in `/tmp` to check it works:
-```
+```bash
 $ cd /tmp
 $ sbt
 Starting sbt: invoke with -help for other options
@@ -47,16 +47,16 @@ The miniboxing repository is available on [github](https://github.com/miniboxing
 To clone the repository on your machine you will need [git](http://git-scm.com/).
 
 The command to clone the main repository in read-only mode is:
-```
+```bash
 $ git clone git@github.com:miniboxing/miniboxing-plugin.git -b wip
 ```
 For the Graal benchmarks, the command is:
-```
+```bash
 $ git clone git@github.com:miniboxing/miniboxing-plugin.git -b wip-jvm
 ```
 
 Now, let's compile the project and make sure tests pass:
-```
+```bash
 $ cd miniboxing-plugin
 $ sbt compile package test
 ... (grab a coffee, it's going to download another part of the Internet)
