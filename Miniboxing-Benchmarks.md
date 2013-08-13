@@ -1,0 +1,6 @@
+**TODO** More information may be added later.
+
+The following resources are available:
+ * [paper explains the runtime system in detail](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-07-oopsla-preprint.pdf)
+ * [browsing the benchmarks source code](https://github.com/miniboxing/miniboxing-plugin/tree/wip/tests/benchmarks/src/miniboxing/benchmarks)
+ * [the scalameter websites](http://axel22.github.io/scalameter/)
