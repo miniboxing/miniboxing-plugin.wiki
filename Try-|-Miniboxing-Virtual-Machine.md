@@ -1,5 +1,5 @@
 **Q:** What is the Miniboxing Virtual Machine? <br/>
-**A:** It is a virtual machine with the miniboxing project preinstalled. You can get it here: http://chara.epfl.ch/~ureche/Miniboxing-VM.tar.
+**A:** It is a virtual machine with the miniboxing project preinstalled. You can get it here: http://chara.epfl.ch/~ureche/Miniboxing-VM.tar. **Warning:** The project installed is awfully out of date.
 
 
 **Q:** What is the Miniboxing Virtual Machine? <br/>
