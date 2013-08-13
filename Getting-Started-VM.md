@@ -1,1 +1,1 @@
-Please see the [virtual machine description](VM) page.
+Please see the [virtual machine description](Miniboxing-Virtual-Machine) page.
