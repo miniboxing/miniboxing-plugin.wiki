@@ -1,1 +1,1 @@
-Please see the [VM] page.
+Please see the [virtual machine description](VM) page.
