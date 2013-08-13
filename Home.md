@@ -2,7 +2,7 @@ Welcome to the miniboxing plugin wiki!
 
 To try the miniboxing plugin, you have two options:
  * [use the Miniboxing virtual machine][Try-|-Miniboxing-Virtual-Machine] with the project already installed
- * [install the project on your own machine][wiki/Try-|-Local-installation]
+ * [install the project on your own machine][Try-|-Local-installation]
 
 The project consists of multiple parts:
  * [the miniboxing compiler plugin][Plugin-|-Miniboxing-Plugin]: The Scala compiler plugin that specializes code
