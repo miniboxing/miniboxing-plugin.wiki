@@ -6,4 +6,4 @@ The following guides will explain the basic features installed in the Miniboxing
  - [browsing the project in an IDE](Running-|-Exploring-in-Eclipse) with the usual `Ctrl-Click` convenience
  - [exploring the miniboxing transformation](Running-|-Running-the-Plugin) on your own by trying to specialize certain pieces of code and checking the results (or even benchmarking the miniboxed code for your example, why not?)
 
-For a more detailed description of the miniboxing project and related projects, please see the [home page of the wiki](Home).
+For a more detailed description of the miniboxing project, please see the [home page of the wiki](Home).
