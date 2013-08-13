@@ -8,7 +8,7 @@ To benchmark run the miniboxing benchmarks Graal, you will need to perform 5 ste
 
 The last two steps will be presented in detail.
 
-###Installing Miniboxing on Your Machine
+### Installing Miniboxing on Your Machine
 To install miniboxing on your machine, see the [instructions in the installing page](Try-|-Local-installation).
 
 **Note:** Attempting to compile the `wip-jvm` branch before installing scalameter will fail.
