@@ -1,9 +1,6 @@
-**Q:** What is the Miniboxing Virtual Machine? <br/>
-**A:** It is a virtual machine with the miniboxing project preinstalled. You can get it here: http://chara.epfl.ch/~ureche/Miniboxing-VM.tar. **Warning:** The project installed in the virtual machine is awfully out of date.
+The virtual machine comes with the miniboxing project pre-installed. You can get it here: http://chara.epfl.ch/~ureche/Miniboxing-VM.tar. **Warning:** The project installed in the virtual machine is awfully out of date.
 
-
-**Q:** What is the Miniboxing Virtual Machine? <br/>
-**A:** This guide will explain the basic features installed in the Miniboxing VM and will provide the necessary documentation to get experiments started. To begin, there are several tasks you might be interested in doing:
+The following guides will explain the basic features installed in the Miniboxing VM and will provide the necessary documentation to get experiments started. To begin, there are several tasks you might be interested in doing:
 
  - [reproducing the numbers](Running-|-Benchmark-Numbers) reported in the [OOPSLA paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-03-oopsla-preprint.pdf)
  - [browsing the project in an IDE](Running-|-Exploring-in-Eclipse) with the usual `Ctrl-Click` convenience
