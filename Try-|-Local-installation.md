@@ -13,7 +13,7 @@ Quick and dirty sbt 0.13.0 install:
 ```bash
 $ wget http://repo.scala-sbt.org/scalasbt/sbt-native-packages/org/scala-sbt/sbt
 $ unzip sbt.zip 
-$ echo 'PATH='`pwd`'/sbt/bin:$PATH' >> ~/.bashrc 
+$ echo 'export PATH='`pwd`'/sbt/bin:$PATH' >> ~/.bashrc 
 $ source ~/.bashrc
 ```
 
@@ -88,7 +88,43 @@ To run the benchmarks, refer to the [Reproducing the benchmarks](Running-|-Bench
 
 ## Install Scala and Set Paths (optional)
 
-Setting up Scala allows you to compile your own programs with the miniboxing plugin. 
+Setting up Scala allows you to compile your own programs with the miniboxing plugin.
+First, download the latest Scala 2.10 release (choose the first 2.10 release that ends in .tgz [from here](http://www.scala-lang.org/files/archive/nightly/distributions/)):
+```bash
+$ wget http://www.scala-lang.org/files/archive/nightly/distributions/scala-2.10.3-20130812-120849-1a0318454a.tgz -O scala.tgz
+$ tar xf scala.tgz 
+$ mv scala-2.10* scala
+```
+To test scala, run the repl:
+```bash
+$ scala/bin/scala
+Welcome to Scala version 2.10.3-20130812-120849-1a0318454a (Java HotSpot(TM) 64-Bit Server VM, Java 1.7.0_25).
+Type in expressions to have them evaluated.
+Type :help for more information.
+
+scala> <Ctrl-D to exit>
+```
+Now, let's set the paths to scala and to the miniboxing plugin:
+```bash
+$ cd scala
+$ echo "export SCALA_PATH=`pwd`/bin" >> ~/.bashrc
+$ cd ..
+$ cd miniboxing-plugin
+$ echo "export MINIBOXING_PATH=`pwd`" >> ~/.bashrc
+$ echo export PATH=`pwd`':$PATH' >> ~/.bashrc
+$ source ~/.bashrc
+```
+Now, running `mb-scalac -Xshow-phases` should say:
+```bash
+mbtest@sun-laptop:~/miniboxing-plugin$ mb-scalac -Xshow-phases
+             phase name  id  description
+             ----------  --  -----------
+                    ...  ..  ...
+                minibox  13  
+                    ...  ..  ...
+```
+
+For trying out the miniboxing plugin, see [this page](Running-|-Running-the-Plugin).
 
 ## Load the Miniboxing Project in Eclipse (optional)
 
