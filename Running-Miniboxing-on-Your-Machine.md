@@ -13,7 +13,7 @@ Quick and dirty sbt 0.13.0 install:
 ```bash
 $ wget http://repo.scala-sbt.org/scalasbt/sbt-native-packages/org/scala-sbt/sbt
 $ unzip sbt.zip 
-$ echo 'PATH='`pwd`'sbt/bin:$PATH' >> ~/.bashrc 
+$ echo 'PATH='`pwd`'/sbt/bin:$PATH' >> ~/.bashrc 
 $ source ~/.bashrc
 ```
 
