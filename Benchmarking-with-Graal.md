@@ -14,7 +14,7 @@ To install miniboxing on your machine, see the [instructions in the installing p
 **Note:** Attempting to compile the `wip-jvm` branch before installing scalameter will fail.
 
 ## Installing the new Scalameter Snapshot
-This is a temporary step until the necessary changes (namely [this pull request](https://github.com/axel22/scalameter/pull/19) is accepted) and the updated artifact is published.
+This is a temporary step until the necessary change (namely [this pull request](https://github.com/axel22/scalameter/pull/19)) is accepted and the updated artifact is published.
 
 Clone scalameter and compile it:
 ```bash
