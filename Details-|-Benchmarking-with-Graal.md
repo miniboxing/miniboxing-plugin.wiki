@@ -44,7 +44,7 @@ $ sbt update compile package test
 [success] Total time: 31 s, completed 13 août 2013 15:25:31
 ```
 
-Okay, now we have miniboxing compiled and ready to run benchmarks on Grall. Now to install Graal.
+Okay, now we have miniboxing compiled and ready to run benchmarks on Graal. Now to install Graal.
 
 ### Updating the Graal Instalation and the Benchmarks
 To install Graal, first follow the [instructions on its wiki](https://wiki.openjdk.java.net/display/Graal/Instructions). Once Graal is installed, you will need simulate the `java` command:
