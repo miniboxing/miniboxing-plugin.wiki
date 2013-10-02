@@ -14,4 +14,4 @@ A nightly snapshot of the miniboxing plugin is released to the Sonatype OSS repo
 
 To see a project which uses miniboxing, have a look at the [miniboxing-plugin-example](https://github.com/miniboxing/miniboxing-plugin-example) project. 
 
-Remember that `-P:minibox:hijack` instructs the miniboxing plugin to hijack all references to `@specialized` and convert them to `@miniboxed`.
+Remember that `-P:minibox:hijack` instructs the miniboxing plugin to hijack all references to `@specialized` and convert them to `@miniboxed`, so any type parameters previously marked for specialization will now be miniboxed.
