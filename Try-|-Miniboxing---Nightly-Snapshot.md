@@ -6,7 +6,7 @@ A nightly snapshot of the miniboxing plugin is released to the Sonatype OSS repo
   libraryDependencies += "org.scala-miniboxing.plugins" %% "miniboxing-runtime" % "0.1-SNAPSHOT",
   addCompilerPlugin("org.scala-miniboxing.plugins" %% "miniboxing-plugin" % "0.1-SNAPSHOT"),
   scalacOptions ++= (
-    "-P:minibox:log" :: // enable this to see the miniboxing plugin output
+    "-P:minibox:log" ::    // enable this to see the miniboxing plugin output
     "-P:minibox:hijack" :: // enable this to hijack @specialized annotations
     Nil
   )
