@@ -6,12 +6,14 @@ A nightly snapshot of the miniboxing plugin is released to the Sonatype OSS repo
   libraryDependencies += "org.scala-miniboxing.plugins" %% "miniboxing-runtime" % "0.1-SNAPSHOT",
   addCompilerPlugin("org.scala-miniboxing.plugins" %% "miniboxing-plugin" % "0.1-SNAPSHOT"),
   scalacOptions ++= (
-    "-P:minibox:log" ::    // enable this to see the miniboxing plugin output
-    "-P:minibox:hijack" :: // enable this to hijack @specialized annotations
+    "-P:minibox:log" ::    // enable the miniboxing plugin output
+                           // (which explains what the plugin is doing)
+    "-P:minibox:hijack" :: // enable hijacking the @specialized annotations
+                           // transforming them into @miniboxed annotations
     Nil
   )
 ```
 
-To see a project which uses miniboxing, have a look at the [miniboxing-plugin-example](https://github.com/miniboxing/miniboxing-plugin-example) project. 
+To see a project which uses miniboxing, have a look at the [miniboxing-example](https://github.com/miniboxing/miniboxing-example) project. 
 
 Remember that `-P:minibox:hijack` instructs the miniboxing plugin to hijack all references to `@specialized` and convert them to `@miniboxed`, so any type parameters previously marked for specialization will now be miniboxed.
