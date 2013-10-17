@@ -1,1 +1,0 @@
-Please see the [Details | Benchmarking with Graal](Details-|-Benchmarking-with-Graal) page.
