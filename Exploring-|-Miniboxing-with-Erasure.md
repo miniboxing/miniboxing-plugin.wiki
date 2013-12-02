@@ -4,7 +4,7 @@
 * Conservative transformation is cumbersome, we want to leave adaptation at the end
 * Motivating examples:
   * useless representation conversions:
-    ```
+    ```scala
     def foo(t: T) = {
       ...
       t
@@ -14,7 +14,7 @@
     }
     ```
     and
-    ```
+    ```scala
     val a: T = ...
     val b: T = ...
     val c: T = if (cond) a else b
