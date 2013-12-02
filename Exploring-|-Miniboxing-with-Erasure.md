@@ -4,27 +4,24 @@
 * Conservative transformation is cumbersome, we want to leave adaptation at the end
 * Motivating examples:
   * useless representation conversions:
-```
-def foo(t: T) = {
-  ...
-  t
-  // translated to:
-  // minibox2box(t)
-  ...
-}
-```
-
-```
-def foo(t: T) = {
-  ...
-  t
-  // translated to:
-  // minibox2box(t)
-  ...
-}
-```
-
-      * YYY
+    ```
+    def foo(t: T) = {
+      ...
+      t
+      // translated to:
+      // minibox2box(t)
+      ...
+    }
+    ```
+    and
+    ```
+    val a: T = ...
+    val b: T = ...
+    val c: T = if (cond) a else b
+    // translated to:
+    // val c: Long = box2minibox(if (cond) minibox2box(a) else minibox2box(b))
+    ```
+  * xyz
 
 ---
 
