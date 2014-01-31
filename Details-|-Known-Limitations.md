@@ -1,4 +1,8 @@
-This is a list of known limitations of the current (as of 1 July 2013) plugin:
+All the known limitations have been transformed into bugs in a big push to stabilize the miniboxing plugin. Therefore, please [see the github issues page](https://github.com/miniboxing/miniboxing-plugin/issues?state=open) for all the known bugs.
+
+---
+
+For historic reasons this is a list of known limitations as of 1 July 2013:
 
  - <del>specialized fields in the constructor</del> (works in latest version) (see also [#16](https://github.com/miniboxing/miniboxing-plugin/issues/16))
 ```scala
@@ -38,7 +42,7 @@ NOTE: This is not an interaction with implicit values but rather with curried ar
        private val t: T = ???       // use val t: T = ??? instead
      }
 ```
- - <del>the plugin does not specialize nested methods</del> (partially works in latest version -- see [#22](https://github.com/miniboxing/miniboxing-plugin/issues/22))
+ - <del>the plugin does not specialize nested methods</del> (works in latest version -- see [#22](https://github.com/miniboxing/miniboxing-plugin/issues/22))
 ```scala
 class MBL[@minispec T](val head: T, val tail: MBL[T]) {
   def contains(e: T): Boolean = {
@@ -55,14 +59,15 @@ class MBL[@minispec T](val head: T, val tail: MBL[T]) {
 }
 ```
 To work around this, move the inner method outside by hand.
- - the plugin does not create the classloader-based instantiation code - you need to paste it by hand
- - <del>the plugin does not support the `@tailrec` annotation.</del> (works in latest version) The tailrec transformation will still kick in even without the annotation. Still adding `@tailred` to miniboxed code will blow up in the tail call transformation, since member duplication adds incorrect `@tailrec` annotations on members that are not actually performing tail calls, resulting in error messages from the transformation. Workaround: don't mark your tail recursive calls with `@tailrec` - they will still be tail-transformed, no worries.
- - does not rewire to shortcuts:
+ - <del>the plugin does not create the classloader-based instantiation code - you need to paste it by hand</del> (not intended to work automatically -- the classloader-based mechanism is too cumbersome)
+ - <del>the plugin does not support the `@tailrec` annotation.</del> (works in latest version) 
+The tailrec transformation will still kick in even without the annotation. Still adding `@tailred` to miniboxed code will blow up in the tail call transformation, since member duplication adds incorrect `@tailrec` annotations on members that are not actually performing tail calls, resulting in error messages from the transformation. Workaround: don't mark your tail recursive calls with `@tailrec` - they will still be tail-transformed, no worries.
+ - <del>does not rewire to shortcuts:</del> (see https://github.com/miniboxing/miniboxing-plugin/issues/63)
 ```scala
 minibox2box(..., INT) => minibox2int(...)
 ```
 TODO, it's not too hard to implement
- - code in the constructor is lost:
+ - <del>code in the constructor is lost:</del> (see https://github.com/miniboxing/miniboxing-plugin/issues/64)
 ```scala
 $ cat D.scala
 import miniboxing.plugin.minispec
