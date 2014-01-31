@@ -1,8 +1,8 @@
-All the known limitations have been transformed into bugs in a big push to stabilize the miniboxing plugin. Therefore, please [see the github issues page](https://github.com/miniboxing/miniboxing-plugin/issues?state=open) for all the known bugs.
+#### All the known limitations have been transformed into bugs in a push to stabilize the miniboxing plugin. Therefore, please [see the github issues page](https://github.com/miniboxing/miniboxing-plugin/issues?state=open) for all the known bugs.
 
 ---
 
-For historic reasons this is a list of known limitations as of 1 July 2013:
+For historic reasons this is a list of known limitations as of January 2014:
 
  - <del>specialized fields in the constructor</del> (works in latest version) (see also [#16](https://github.com/miniboxing/miniboxing-plugin/issues/16))
 ```scala
@@ -62,12 +62,12 @@ To work around this, move the inner method outside by hand.
  - <del>the plugin does not create the classloader-based instantiation code - you need to paste it by hand</del> (not intended to work automatically -- the classloader-based mechanism is too cumbersome)
  - <del>the plugin does not support the `@tailrec` annotation.</del> (works in latest version) 
 The tailrec transformation will still kick in even without the annotation. Still adding `@tailred` to miniboxed code will blow up in the tail call transformation, since member duplication adds incorrect `@tailrec` annotations on members that are not actually performing tail calls, resulting in error messages from the transformation. Workaround: don't mark your tail recursive calls with `@tailrec` - they will still be tail-transformed, no worries.
- - <del>does not rewire to shortcuts:</del> (see https://github.com/miniboxing/miniboxing-plugin/issues/63)
+ - <del>does not rewire to shortcuts:</del> (work in progress [#63](https://github.com/miniboxing/miniboxing-plugin/issues/63))
 ```scala
 minibox2box(..., INT) => minibox2int(...)
 ```
 TODO, it's not too hard to implement
- - <del>code in the constructor is lost:</del> (see https://github.com/miniboxing/miniboxing-plugin/issues/64)
+ - <del>code in the constructor is lost:</del> (work in progress [#64](https://github.com/miniboxing/miniboxing-plugin/issues/64))
 ```scala
 $ cat D.scala
 import miniboxing.plugin.minispec
