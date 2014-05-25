@@ -2,6 +2,7 @@ Tests check the plugin functionality. The are grouped in:
  * `<test>.scala` - the test source code, that will be compiled using the plugin
  * `<test>.flags` - (optional) the flags to be passed to the compiler
  * `<test>.check` - (optional) a file that indicates the expected output -- any difference causes the test to fail
+ * `<test>.launch` - (optional) used in order to run the compiled program, this file contains the main class and the arguments used in the invocation
 
 Source location: [tests/correctness](https://github.com/miniboxing/miniboxing-plugin/tree/wip/tests/correctness/src/miniboxing/tests/compile)
 
