@@ -1,0 +1,1 @@
+Please see the [issue tracker](https://github.com/miniboxing/miniboxing-plugin/issues).
