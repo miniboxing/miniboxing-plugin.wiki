@@ -1,4 +1,4 @@
-<img src="http://scala-miniboxing.org/mbox2-thumbnail.png" alt="Miniboxing Logo" align="right">
+<img src="http://scala-miniboxing.org/mbox2-thumbnail.png" alt="Miniboxing Logo" align="left">
 
 This page accompanies the [**Data Representation Transformation virtual machine**](chara.epfl.ch/~ureche/DRT-VM.tar.gz) ([alternative download here](chara.epfl.ch/~ureche/DRT-VM.tar.gz), `sha1sum: e999a2b3...`) which supplements the [Unifiying Data Representation Transformations paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2014-03-ldl-draft.pdf?raw=true). 
 
