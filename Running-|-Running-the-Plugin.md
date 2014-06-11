@@ -167,7 +167,7 @@ You probably noticed the calls to `MiniboxConversions.this.box2minibox` and its 
   -uniqid                      prepend symbol id to the symbol name, to distinguish between symbols
   -P:minibox:log               log miniboxing signature transformations
   -P:minibox:hijack            hijack the @specialized(...) notation for miniboxing
-  -P:minibox:two-way           generate variants for long and double instead of just double
+  -P:minibox:two-way           generate variants for long and double instead of just long
 ```
 
 Finally, let's run a program that is transformed using miniboxing:
