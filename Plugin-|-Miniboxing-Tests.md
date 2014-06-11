@@ -95,3 +95,6 @@ Compiling mb_tparams_rewire_new.scala                                  ... [ OK 
 [info] Passed: : Total 1, Failed 0, Errors 0, Passed 1, Skipped 0
 [success] Total time: 38 s, completed 14 août 2013 00:33:59
 ```
+All these tests are executed on each push to the repository by [Travis CI](http://travis-ci.org):
+
+[![](https://travis-ci.org/miniboxing/miniboxing-plugin.png?branch=wip)](https://travis-ci.org/miniboxing/miniboxing-plugin)
