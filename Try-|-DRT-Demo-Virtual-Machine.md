@@ -8,7 +8,7 @@ This virtual machine contains the tree artifacts in the described in the paper, 
 * the value class Scala compiler plugin (internal name *valium*) - [github souce](https://github.com/miniboxing/value-plugin)
 * the staging Scala compiler plugin (internal name *stagium*) - [github souce](https://github.com/miniboxing/staging-plugin)
 
-The virtual machine comes with the three project pre-installed. You can use the Scala compliler with the corresponging plugin by invoking `mb-scalac`, `va-scalac` and `st-scalac` in any directory in the virtual machine. Futhermore, benchmarks for the three plugins are available in the virtual machine, along with Eclipse projects that allow quickly browsing the source code. 
+The virtual machine comes with the three projects pre-installed. You can use the Scala compliler with the corresponging plugin by invoking `mb-scalac`, `va-scalac` and `st-scalac` in any directory in the virtual machine. Futhermore, benchmarks for the three plugins are available in the virtual machine, along with Eclipse projects that allow quickly browsing the source code. 
 
 The following points will guide you to quickly validate the artifact descriptions from the paper:
 
