@@ -1,5 +1,26 @@
-# Welcome!
+<img src="http://scala-miniboxing.org/mbox2-thumbnail.png" alt="Miniboxing Logo" align="right">
 
-This page will guide you through the installation of the Data Representation Transformation demo VM.
+This page accompanies the [**Data Representation Transformation virtual machine**](chara.epfl.ch/~ureche/DRT-VM.tar.gz) ([alternative download here](chara.epfl.ch/~ureche/DRT-VM.tar.gz), `sha1sum: e999a2b3bbcb5f5471b48c810949001c9b33a182`) which supplements the [Unifiying Data Representation Transformations paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2014-03-ldl-draft.pdf?raw=true). 
 
-Details to follow soon.
+This virtual machine contains the tree artifacts in the described in the paper, namely:
+
+* the miniboxing Scala compiler plugin - [github souce](https://github.com/miniboxing/miniboxing-plugin) - also described on [scala-miniboxing.org](http://scala-miniboxing.org)
+* the value class Scala compiler plugin (internal name *valium*) - [github souce](https://github.com/miniboxing/value-plugin)
+* the staging Scala compiler plugin (internal name *stagium*) - [github souce](https://github.com/miniboxing/staging-plugin)
+
+The virtual machine comes with the three project pre-installed. You can use the Scala compliler with the corresponging plugin by invoking `mb-scalac`, `va-scalac` and `st-scalac` in any directory in the virtual machine. Futhermore, benchmarks for the three plugins are available in the virtual machine, along with Eclipse projects that allow quickly browsing the source code. 
+
+The following points will guide you to quickly validate the artifact descriptions from the paper:
+
+ * the miniboxing plugin
+   * [a brief presentation of the miniboxing plugin]()
+   * [running a very simple transformation](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Running-the-Plugin)
+   * [running more advanced transformations step by step and seeing the data representation mechanism at work]()
+   * [benchmarking the miniboxing plugin and running the test suite]()
+   * [exploring the source code of the miniboxing plugin]()
+ * the value class plugin (internal name *valium*)
+   * coming soon!
+ * the staging plugin (internal name *stagium*)
+   * coming soon!
+
+**Note:** This virtual machine supersedes the earlier [Miniboxing Virtual Machine](https://github.com/miniboxing/miniboxing-plugin/wiki/Try-|-Miniboxing-Virtual-Machine), which contains a very early version of the miniboxing plugin and corresponds to the [Miniboxing OOPSLA'13 paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-07-oopsla-preprint.pdf?raw=true).
