@@ -1,6 +1,6 @@
 <img src="http://scala-miniboxing.org/mbox2-thumbnail.png" alt="Miniboxing Logo" align="right">
 
-This page accompanies the [**Data Representation Transformation virtual machine**](chara.epfl.ch/~ureche/DRT-VM.tar.gz) ([alternative download here](chara.epfl.ch/~ureche/DRT-VM.tar.gz), `sha1sum: e999a2b3bbcb5f5471b48c810949001c9b33a182`) which supplements the [Unifiying Data Representation Transformations paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2014-03-ldl-draft.pdf?raw=true). 
+This page accompanies the [**Data Representation Transformation virtual machine**](chara.epfl.ch/~ureche/DRT-VM.tar.gz) ([alternative download here](chara.epfl.ch/~ureche/DRT-VM.tar.gz), `sha1sum: e999a2b3...`) which supplements the [Unifiying Data Representation Transformations paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2014-03-ldl-draft.pdf?raw=true). 
 
 This virtual machine contains the tree artifacts in the described in the paper, namely:
 
