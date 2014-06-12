@@ -4,7 +4,47 @@ In the introduction, we created a class C:
 ```scala
 class C[@miniboxed T](val t: T)
 ```
-and noticed that its specialized variants `C_L` and `C_J` included a weird `Tsp @storage[Long]` type, which later boils down to `Long`. Let us look at this process.
+and noticed that its specialized variants `C_L` and `C_J` included a weird `Tsp @storage[Long]` type in the `minibox-inject` compiler phase, which was later transformed to `Long` in `minibox-commit`. Let us look at this process.
+
+First of all, there are several miniboxing phases in the compiler pipeline:
+```bash
+$ mb-scalac -Xshow-phases
+    phase name  id  description
+    ----------  --  -----------
+           ...  ..  ...
+       uncurry  13  uncurry, translate function values to anonymous classes
+minibox-inject  14
+minibox-coerce  15
+minibox-commit  16
+     tailcalls  17  replace tail calls by jumps
+           ...  ..  ...
+```
+Here we see the main three phases introduced by the miniboxing plugin (there are another 3 which are introduced for purely technical reasons, to maintain compatibility with the rest of the compiler: `pretyper`, `posttyper` and `hijacker`). The main tree phases map exactly to the data representation mechanism phases:
+
+ * `minibox-inject` duplicates methods and classes and adds the `@storage` annotation
+ * `minibox-coerce` introduces explicit coercions between boxed and miniboxed values
+ * `minibox-commit` gives the final semantics to annotated types and coercions
+
+This sounds like a lot of work for an otherwise trivial task: transforming a type `T` to `Long`. To see why this is necessary, let us take an example:
+
+```scala
+object DR1 extends App {
+  def foo[@miniboxed T](t: T): Unit = {
+    val a: Any = t
+    println(a)
+  }
+  foo(3.14)
+}
+```
+
+Compiling this code will produce two versions of the method: `foo`, the generic variant and `foo_J`, that encodes primitive types in a long integer. The last call in the object, to `foo(3.24)` will be rewritten to use `foo_J`.
+
+Yet, the more interesting part is how the `val a: Any = t` statement is translated. If we simply replaced `T` by `Long`, a call to `foo` would not print `3.14` as expected, but the long integer encoding of the floating-point number.
+
+---
+
+ 
+
 
 To start, it is crucial to understand that simply transforming `Tsp` to `Long` in a specialized variant of a class is not a trivial transformation, since coercions (conversions from one representation to the other) need to be introduced correctly and optimally:
 ```scala
