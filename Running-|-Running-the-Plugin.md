@@ -26,6 +26,8 @@ acc@acc-vm:~/Workspace/miniboxing-plugin$ sbt clean compile package
 ...
 ```
 
+### First Program
+
 Now, let us create a small program to use miniboxing on:
 ```bash
 acc@acc-vm:~$ cd ~/Workspace/miniboxing-plugin/sandbox
@@ -172,7 +174,10 @@ You probably noticed the calls to `MiniboxConversions.this.box2minibox` and its 
   -P:minibox:two-way           generate variants for long and double instead of just long
 ```
 
-Finally, let's run a program that is transformed using miniboxing:
+### Second Program
+
+Let us run a program that is transformed using miniboxing:
+
 ```scala
 class MBme[@miniboxed U, @miniboxed V] {
   def clazz = this.getClass.toString
@@ -202,6 +207,8 @@ class MBme_JL
 class MBme_LJ
 class MBme_LL
 ```
+
+As expected, the miniboxing plugin used the most specific variants of the class for each of the instantiations.
 
 ### Next Steps
 
