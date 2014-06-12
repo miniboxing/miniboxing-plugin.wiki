@@ -109,13 +109,15 @@ package <empty> {
 
 The first phase, `minibox-inject` creates the two versions of `foo` and redirects the call `foo(3.14)` to `foo_n_J(DOUBLE, 3.14)`. At this point in the transformation, the signature of `foo_n_J` includes `T @storage[Long]`. This annotation signals that the type will be later represented as a long integer, but, at this stage, remains a generic type `T`. Therefore the code `val a: Any = t` is still correct, since `T @storage[Long]` is compatible to `Any`, the top type in the Scala hierarchy. So far so good...
 
-But the `minibox-coerce` phase makes annotated types incompatible with their direct counterparts and introduces explicit coercions. Specifically, the code `val a: Any = t` is rewritten to `val a: Any = marker_minibox2box[T, Long](t)`, since at this staged of the transformation, `Any` / `T` and `T @storage[Long]` are not compatible anymore. As the name suggests, the coercion introduced at this point is a marker, not the final coercion.
+But the `minibox-coerce` phase makes annotated types incompatible with their direct counterparts, which, in turn, requires the introduction of explicit coercions between the two. Specifically, the code `val a: Any = t` is rewritten to `val a: Any = marker_minibox2box[T, Long](t)`, since at this stage of the transformation, `T @storage[Long]` is no longer a subtype of `Any`, which is not annotated. As the name suggests, the coercion introduced at this point is a marker, not the final coercion.
 
 The `minibox-commit` phase commits to the actual alternative representation, which, in this case, is `Long`. The signature of `foo_n_J` becomes `def foo_n_J[T](T_TypeTag: Byte, t: Long)` and the marker coercion is replaced by `MiniboxConversions.this.minibox2box[T](t, T_TypeTag)`.
 
 This three stage-transformation allows the miniboxing plugin to robustly, correctly and optimally transform any code, from simple examples to very complex library collection code, which uses all the language features, such as higher-kinded types, closures and implicits.
 
----
+### Object Methods
+
+...
 
 To start, it is crucial to understand that simply transforming `Tsp` to `Long` in a specialized variant of a class is not a trivial transformation, since coercions (conversions from one representation to the other) need to be introduced correctly and optimally:
 ```scala
