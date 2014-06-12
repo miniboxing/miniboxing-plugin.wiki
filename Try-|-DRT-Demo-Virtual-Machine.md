@@ -13,9 +13,9 @@ The virtual machine comes with the three projects pre-installed. You can use the
 The following points will guide you to quickly validate the artifact descriptions from the paper:
 
  * the miniboxing plugin
-   * [running a very simple transformation](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Running-the-Plugin)
-   * [running more advanced transformations step by step and seeing the data representation mechanism at work]()
-   * [benchmarking the miniboxing plugin]() and [running the test suite](https://github.com/miniboxing/miniboxing-plugin/wiki/Plugin-|-Miniboxing-Tests)
+   * [getting started with a very simple transformation](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Running-the-Plugin)
+   * [running advanced transformations and seeing the data representation mechanism at work](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Data-Representation)
+   * [benchmarking the miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Macrobenchmarks) and [running the test suite](https://github.com/miniboxing/miniboxing-plugin/wiki/Plugin-|-Miniboxing-Tests)
    * [exploring the source code of the miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Exploring-in-Eclipse)
  * the value class plugin (internal name *valium*)
    * coming soon!
