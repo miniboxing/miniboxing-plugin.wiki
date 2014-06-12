@@ -8,6 +8,7 @@ Source location: [tests/correctness](https://github.com/miniboxing/miniboxing-pl
 
 To run the tests, use sbt:
 ```bash
+$ cd ~/Workspace/miniboxing-plugin
 $ sbt miniboxing-tests/test
 [info] Loading project definition from /mnt/data1/Work/Workspace/dev/miniboxing-plugin/project
 [info] Set current project to miniboxing (in build file:/mnt/data1/Work/Workspace/dev/miniboxing-plugin/)
