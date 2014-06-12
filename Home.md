@@ -4,7 +4,7 @@
 
 To try the miniboxing plugin, you have three options:
  * [use a snapshot of the miniboxing plugin](wiki/Try-|-Miniboxing---Nightly-Snapshot) to compile your project
- * [use the Miniboxing virtual machine](wiki/Try-%7C-DRT-Demo-Virtual-Machine) with the project already installed
+ * [use a virtual machine](wiki/Try-%7C-DRT-Demo-Virtual-Machine) with the project already installed
  * [install the project](wiki/Try-|-Local-installation) on your own machine
 
 The project consists of multiple parts:
