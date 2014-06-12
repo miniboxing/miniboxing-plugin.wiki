@@ -205,7 +205,7 @@ class MBme_LL
 In the Miniboxing OOPSLA13 paper we included bytecode size benchmarks, so you can check the miniboxed class size. This will be done with the miniboxed class:
 
 ```
-cd ~/Workspace/miniboxing-plugin/sandbox
+$ cd ~/Workspace/miniboxing-plugin/sandbox
 $ mb-scalac -optimize ../tests/benchmarks/src/miniboxing/benchmarks/minibox/MBResizableArray.scala 
 $ find ./miniboxing/benchmarks/minibox/MBResizableArray* -name "*.class" -ls | awk '{total += $7} END {print total}'
 12044
