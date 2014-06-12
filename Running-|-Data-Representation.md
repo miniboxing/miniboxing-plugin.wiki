@@ -27,7 +27,7 @@ Here we see the main three phases introduced by the miniboxing plugin (there are
  * `minibox-coerce` introduces explicit coercions between boxed and miniboxed values
  * `minibox-commit` gives the final semantics to annotated types and coercions
 
-### The miniboxing representation and Subtyping
+### Miniboxing and Subtyping
 
 This sounds like a lot of work for an otherwise trivial task: transforming a type `T` to `Long`. To see why this is necessary, let us take an example:
 
@@ -115,7 +115,7 @@ The `minibox-commit` phase commits to the actual alternative representation, whi
 
 This three stage-transformation allows the miniboxing plugin to robustly, correctly and optimally transform any code, from simple examples to very complex library collection code, which uses all the language features, such as higher-kinded types, closures and implicits.
 
-### The miniboxing representation and Object-oriented dispatch
+### Miniboxing and Object-oriented dispatch
 
 Let us now jump to another example:
 
@@ -267,7 +267,9 @@ The `minibox-commit` phase translates the `marker_minibox2minibox` to `MiniboxCo
 
 ### Conclusion
 
-We have shown how the miniboxing transformation uses the data representation transformation mechanism to add one or two alternative representations for the boxed primitives. The next chapter, [macrobenchmarks](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Macrobenchmarks) will show how well the effort of miniboxing classes pays off.
+We have shown how the miniboxing transformation uses the data representation transformation mechanism to add one or two alternative representations for the boxed primitives. Miniboxing is a well-established Scala compiler plugin that we encourage everyone to try and play around with. The [miniboxing website](http://scala-miniboxing.org) describes other examples and tests that we transformed using the miniboxing plugin.
+
+The next chapter, [macrobenchmarks](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Macrobenchmarks) will show how well the effort of transforming methods and classes classes pays off for the miniboxing plugin.
 
 ### Next Steps
 
