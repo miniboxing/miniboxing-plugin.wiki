@@ -14,7 +14,7 @@ The following points will guide you to quickly validate the artifact description
 
  * the miniboxing plugin
    * [getting started with a very simple transformation](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Running-the-Plugin)
-   * [running advanced transformations and seeing the data representation mechanism at work](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Data-Representation)
+   * [running advanced transformations with data representation conversions](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Data-Representation)
    * [benchmarking the miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Macrobenchmarks) and [running the test suite](https://github.com/miniboxing/miniboxing-plugin/wiki/Plugin-|-Miniboxing-Tests)
    * [exploring the source code of the miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Exploring-in-Eclipse)
  * the value class plugin (internal name *valium*)
