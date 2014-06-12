@@ -203,30 +203,6 @@ class MBme_LJ
 class MBme_LL
 ```
 
-### Checking the Compiled Code Size
-In the Miniboxing OOPSLA13 paper we included bytecode size benchmarks, so you can check the miniboxed class size. This will be done with the miniboxed class:
-
-```
-$ cd ~/Workspace/miniboxing-plugin/sandbox
-$ mb-scalac -optimize ../tests/benchmarks/src/miniboxing/benchmarks/minibox/MBResizableArray.scala 
-$ find ./miniboxing/benchmarks/minibox/MBResizableArray* -name "*.class" -ls | awk '{total += $7} END {print total}'
-12044
-
-$ scalac -optimize ../tests/benchmarks/src/miniboxing/benchmarks/generic/ResizableArray.scala 
-$ find ./miniboxing/benchmarks/generic/ResizableArray* -name "*.class" -ls | awk '{total += $7} END {print total}'
-4505
-
-$ mb-scalac -optimize ../tests/benchmarks/src/miniboxing/benchmarks/minibox/MBList.scala 
-$ find ./miniboxing/benchmarks/minibox/MBList* -name "*.class" -ls | awk '{total += $7} END {print total}'
-9083
-
-$ scalac -optimize ../tests/benchmarks/src/miniboxing/benchmarks/generic/List.scala 
-$ find ./miniboxing/benchmarks/generic/List* -name "*.class" -ls | awk '{total += $7} END {print total}'
-3146
-```
-
-In our case, these reported 12044 bytes for `MBResizableArray` and 9083 for `MBList`, which are better than the sizes reported in the paper, 24.5 Kbytes for `MBResizableArray` and 11.5 Kbytes for `MBList`.
-
 ### Next Steps
 
 You can continue with the following resources:
