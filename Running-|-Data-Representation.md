@@ -41,14 +41,81 @@ object DR1 extends App {
 }
 ```
 
-Compiling this code will produce two versions of the method: `foo`, the generic variant and `foo_J`, that encodes primitive types in a long integer. The last call in the object, to `foo(3.24)` will be rewritten to use `foo_J`.
+Compiling this code will produce two versions of the method: `foo`, the generic variant and `foo_n_J`, that encodes primitive types in a long integer. The last call in the object, to `foo(3.24)` will be rewritten to use `foo_n_J`.
 
-Yet, the more interesting part is how the `val a: Any = t` statement is translated. If we simply replaced `T` by `Long`, a call to `foo` would not print `3.14` as expected, but the long integer encoding of the floating-point number.
+Yet, the more interesting part is how the `val a: Any = t` statement is translated. If we simply replace `T` by `Long`, a call to `foo` would not print `3.14` as expected, but the long integer encoding of the floating-point number, which is not desirable.
+
+Let us see how the miniboxing transformation handles this case (output simplified for readability):
+
+```bash
+$ mb-scalac DR1.scala -Xprint:uncurry,minibox
+warning: 'minibox' selects 3 phases
+[[syntax trees at end of                   uncurry]] // DR1.scala
+package <empty> {
+  object DR1 extends Object with App {
+    def foo[@miniboxed T](t: T): Unit = {
+      val a: Any = t;
+      println(a)
+    };
+    DR1.this.foo[Double](3.14)
+  }
+}
+
+[[syntax trees at end of            minibox-inject]] // DR1.scala
+package <empty> {
+  object DR1 extends Object with App {
+    def foo[@miniboxed T](t: T): Unit = {
+      val a: Any = t;
+      println(a)
+    };
+    def foo_n_J[T](T_TypeTag: Byte, t: T @storage[Long]): Unit = {
+      val a: Any = t;
+      println(a)
+    };
+    DR1.this.foo_n_J[Double](8, 3.14)
+  }
+}
+
+[[syntax trees at end of            minibox-coerce]] // DR1.scala
+package <empty> {
+  object DR1 extends Object with App {
+    def foo[@miniboxed T](t: T): Unit = {
+      val a: Any = t;
+      println(a)
+    };
+    def foo_n_J[T](T_TypeTag: Byte, t: T @storage[Long]): Unit = {
+      val a: Any = marker_minibox2box[T, Long](t);
+      println(a)
+    };
+    DR1.this.foo_n_J[Double](8, marker_box2minibox[Double, Long](3.14))
+  }
+}
+
+[[syntax trees at end of            minibox-commit]] // DR1.scala
+package <empty> {
+  object DR1 extends Object with App {
+    def foo[@miniboxed T](t: T): Unit = {
+      val a: Any = t;
+      println(a)
+    };
+    def foo_n_J[T](T_TypeTag: Byte, t: Long): Unit = {
+      val a: Any = MiniboxConversions.this.minibox2box[T](t, T_TypeTag);
+      println(a)
+    };
+    DR1.this.foo_n_J[Double](8, MiniboxConversions.this.double2minibox(3.14))
+  }
+}
+```
+
+The first phase, `minibox-inject` creates the two versions of `foo` and redirects the call `foo(3.14)` to `foo_n_J(DOUBLE, 3.14)`. At this point in the transformation, the signature of `foo_n_J` includes `T @storage[Long]`. This annotation signals that the type will be later represented as a long integer, but, at this stage, remains a generic type `T`. Therefore the code `val a: Any = t` is still correct, since `T @storage[Long]` is compatible to `Any`, the top type in the Scala hierarchy. So far so good...
+
+But the `minibox-coerce` phase makes annotated types incompatible with their direct counterparts and introduces explicit coercions. Specifically, the code `val a: Any = t` is rewritten to `val a: Any = marker_minibox2box[T, Long](t)`, since at this staged of the transformation, `Any` / `T` and `T @storage[Long]` are not compatible anymore. As the name suggests, the coercion introduced at this point is a marker, not the final coercion.
+
+The `minibox-commit` phase commits to the actual alternative representation, which, in this case, is `Long`. The signature of `foo_n_J` becomes `def foo_n_J[T](T_TypeTag: Byte, t: Long)` and the marker coercion is replaced by `MiniboxConversions.this.minibox2box[T](t, T_TypeTag)`.
+
+This three stage-transformation allows the miniboxing plugin to robustly, correctly and optimally transform any code, from simple examples to very complex library collection code, which uses all the language features, such as higher-kinded types, closures and implicits.
 
 ---
-
- 
-
 
 To start, it is crucial to understand that simply transforming `Tsp` to `Long` in a specialized variant of a class is not a trivial transformation, since coercions (conversions from one representation to the other) need to be introduced correctly and optimally:
 ```scala
