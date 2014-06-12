@@ -172,3 +172,10 @@ Compiling tutorial.scala                                               ... [ OK 
 All these tests are executed on each push to the repository by [Travis CI](http://travis-ci.org):
 
 [![](https://travis-ci.org/miniboxing/miniboxing-plugin.png?branch=wip)](https://travis-ci.org/miniboxing/miniboxing-plugin)
+
+### Next Steps
+
+You can continue with the following resources:
+
+ * [**Exploring the miniboxing plugin code in Eclipse**](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Exploring-in-Eclipse)
+ * [The main page of the DRT virtual machine page](https://github.com/miniboxing/miniboxing-plugin/wiki/Try-|-DRT-Demo-Virtual-Machine)
