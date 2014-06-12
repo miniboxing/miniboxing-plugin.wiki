@@ -1,5 +1,6 @@
 <img src="http://scala-miniboxing.org/mbox2-thumbnail.png" alt="Miniboxing Logo" align="left">
-Welcome to the miniboxing plugin wiki!
+
+## Welcome to the miniboxing plugin wiki!
 
 To try the miniboxing plugin, you have three options:
  * [use a snapshot of the miniboxing plugin](wiki/Try-|-Miniboxing---Nightly-Snapshot) to compile your project
