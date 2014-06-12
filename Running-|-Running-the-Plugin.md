@@ -229,5 +229,6 @@ In our case, these reported 12044 bytes for `MBResizableArray` and 9083 for `MBL
 
 You can continue with the following resources:
 
- * [An in-depth look at the miniboxing transformation from the data representation perspective](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Data-Representation)
+ * [**An in-depth look at the miniboxing transformation from the data representation perspective**](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Data-Representation)
  * [A tutorial of using miniboxing plugin on the `scala-miniboxing.org` website](http://scala-miniboxing.org/tutorial.html)
+ * [The main page of the DRT virtual machine page](https://github.com/miniboxing/miniboxing-plugin/wiki/Try-|-DRT-Demo-Virtual-Machine)
