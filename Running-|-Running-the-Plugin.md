@@ -1,4 +1,4 @@
-This description corresponds to the version of the Miniboxing plugin in the [DRT Virtual Machine](https://github.com/miniboxing/miniboxing-plugin/wiki/Try-|-DRT-Demo-Virtual-Machine). In the virtual machine, the minibooxing plugin is installed in `~/Workspace/miniboxing-plugin`. 
+This description corresponds to the version of the Miniboxing plugin in the [DRT Virtual Machine](https://github.com/miniboxing/miniboxing-plugin/wiki/Try-|-DRT-Demo-Virtual-Machine). In the virtual machine, the minibooxing plugin is installed in `~/Workspace/miniboxing-plugin`. This introduction requires some familiarity with generics and specialization, which you can get by skimming through [this presentation](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-08-miniboxing-dslab.pdf).
 
 To start, please launch the `Terminal` form the `Links` directory on the desktop. The terminal allows you to access the `mb-scalac` and `mb-scala` scripts, which are the equivalents of `scalac` and `scala` with the miniboxing plugin activated. 
 
