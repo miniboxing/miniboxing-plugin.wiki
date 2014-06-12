@@ -1,3 +1,4 @@
+<img src="http://scala-miniboxing.org/mbox2-thumbnail.png" alt="Miniboxing Logo" align="left">
 Welcome to the miniboxing plugin wiki!
 
 To try the miniboxing plugin, you have three options:
@@ -9,7 +10,8 @@ The project consists of multiple parts:
  * [the miniboxing compiler plugin](wiki/Plugin-|-Miniboxing-Plugin): The Scala compiler plugin that specializes code
  * [the miniboxing classloader](wiki/Plugin-|-Miniboxing-Classloader): The specializing classloader, which does a load-time code specialization, to ensure good performance
  * [the miniboxing runtime](wiki/Plugin-|-Miniboxing-Runtime): The runtime support, which allows miniboxed values to interact with the environment
- * [the miniboxing benchmarks](wiki/Plugin-|-Miniboxing-Benchmarks): The set of benchmarks used to test the performance of the miniboxed transformations
+ * [the miniboxing microbenchmarks](wiki/Plugin-|-Miniboxing-Benchmarks): The set of benchmarks used to test the performance of the miniboxed transformations
+ * [the miniboxing macrobenchmarks](wiki/Plugin-|-Macrobenchmarks): Benchmarks used to simulate the effect of miniboxing on the Scala collections library
  * [the miniboxing plugin tests](wiki/Plugin-|-Miniboxing-Tests): The set of files used to check the correctness of the miniboxing plugin
 
 Enjoy!
