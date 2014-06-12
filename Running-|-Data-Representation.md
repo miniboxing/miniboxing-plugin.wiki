@@ -27,7 +27,7 @@ Here we see the main three phases introduced by the miniboxing plugin (there are
  * `minibox-coerce` introduces explicit coercions between boxed and miniboxed values
  * `minibox-commit` gives the final semantics to annotated types and coercions
 
-### Motivation
+### The miniboxing representation and Subtyping
 
 This sounds like a lot of work for an otherwise trivial task: transforming a type `T` to `Long`. To see why this is necessary, let us take an example:
 
@@ -43,11 +43,11 @@ object DR1 extends App {
 
 Compiling this code will produce two versions of the method: `foo`, the generic variant and `foo_n_J`, that encodes primitive types in a long integer. The last call in the object, to `foo(3.24)` will be rewritten to use `foo_n_J`.
 
-Yet, the more interesting part is how the `val a: Any = t` statement is translated. If we simply replace `T` by `Long`, a call to `foo` would not print `3.14` as expected, but the long integer encoding of the floating-point number, which is not desirable.
+Yet, the more interesting part is how the `val a: Any = t` statement is translated. If we simply replace `T` by `Long`, a call to `foo` would not print `3.14` as expected, but the long integer encoding of the floating-point number `3.14`. The difference stems from the interaction between the miniboxed data representation and subtyping, which occurs when assigning a miniboxed value, encoded as a long integer, to the top type in the Scala type system, `Any`. Since `Long` is a subtype of `Any` a simple transformation would produce incorrect results.
 
 Let us see how the miniboxing transformation handles this case (output simplified for readability):
 
-```bash
+```scala
 $ mb-scalac DR1.scala -Xprint:uncurry,minibox
 warning: 'minibox' selects 3 phases
 [[syntax trees at end of                   uncurry]] // DR1.scala
@@ -99,10 +99,10 @@ package <empty> {
       println(a)
     };
     def foo_n_J[T](T_TypeTag: Byte, t: Long): Unit = {
-      val a: Any = MiniboxConversions.this.minibox2box[T](t, T_TypeTag);
+      val a: Any = MiniboxConversions.minibox2box[T](t, T_TypeTag);
       println(a)
     };
-    DR1.this.foo_n_J[Double](8, MiniboxConversions.this.double2minibox(3.14))
+    DR1.this.foo_n_J[Double](8, MiniboxConversions.double2minibox(3.14))
   }
 }
 ```
@@ -111,74 +111,163 @@ The first phase, `minibox-inject` creates the two versions of `foo` and redirect
 
 But the `minibox-coerce` phase makes annotated types incompatible with their direct counterparts, which, in turn, requires the introduction of explicit coercions between the two. Specifically, the code `val a: Any = t` is rewritten to `val a: Any = marker_minibox2box[T, Long](t)`, since at this stage of the transformation, `T @storage[Long]` is no longer a subtype of `Any`, which is not annotated. As the name suggests, the coercion introduced at this point is a marker, not the final coercion.
 
-The `minibox-commit` phase commits to the actual alternative representation, which, in this case, is `Long`. The signature of `foo_n_J` becomes `def foo_n_J[T](T_TypeTag: Byte, t: Long)` and the marker coercion is replaced by `MiniboxConversions.this.minibox2box[T](t, T_TypeTag)`.
+The `minibox-commit` phase commits to the actual alternative representation, which, in this case, is `Long`. The signature of `foo_n_J` becomes `def foo_n_J[T](T_TypeTag: Byte, t: Long)` and the marker coercion is replaced by `MiniboxConversions.minibox2box[T](t, T_TypeTag)`.
 
 This three stage-transformation allows the miniboxing plugin to robustly, correctly and optimally transform any code, from simple examples to very complex library collection code, which uses all the language features, such as higher-kinded types, closures and implicits.
 
-### Object Methods
+### The miniboxing representation and Object-oriented dispatch
 
-...
-
-To start, it is crucial to understand that simply transforming `Tsp` to `Long` in a specialized variant of a class is not a trivial transformation, since coercions (conversions from one representation to the other) need to be introduced correctly and optimally:
-```scala
-def foo[@miniboxed T](t: T): Unit = {
-  println(t.toString)
-}
-```
-Since the miniboxed version of the code, where `T` is replaced by `Long` can be used for all primitive types, including `Double`, simply printing t would not produce the double-precision floating point we expect, but its long integer encoding. This is why there is a need for a more refined translation for the miniboxed variant `foo_J`:
+Let us now jump to another example:
 
 ```scala
-def foo_J(T_Tag: Byte, t: Long): Unit = {
-  println(/* what should be here? */)
-}
-```
-To test the miniboxing plugin, we need to wrap the `foo` method in an object:
-```scala
-object DR1 {
+object DR2 {
   def foo[@miniboxed T](t: T): Unit = {
     println(t.toString)
   }
+  foo(2.71)
 }
 ```
 
-Compiling this example with `-Xprint:minibox` will produce (the output has been simplified to improve readability):
+As before, simply transforming `T` to `Long` in the miniboxed variant of method `foo` would not suffice, as the program output would be the long integer encoding `2.71` instead of the double-precision floating-point number `2.71`. This is again solved by using the data representation transformation mechanism:
+
 ```scala
-$ mb-scalac DR1.scala -Xprint:minibox
+$ mb-scalac DR2.scala -Xprint:uncurry,minibox
 warning: 'minibox' selects 3 phases
-[[syntax trees at end of            minibox-inject]] // DR1.scala
+[[syntax trees at end of                   uncurry]] // DR2.scala
 package <empty> {
-  object DR1 extends Object {
-    ...
-    def foo[@miniboxed T](t: T): Unit = println(t.toString());
-    def foo_n_J[T](T_TypeTag: Byte, t: T @storage[Long]): Unit = println(t.toString())
+  object DR2 extends Object {
+    def foo[@miniboxed T](t: T): Unit = 
+      println(t.toString());
+    DR2.this.foo[Double](2.71)
   }
 }
 
-[[syntax trees at end of            minibox-coerce]] // DR1.scala
+[[syntax trees at end of            minibox-inject]] // DR2.scala
 package <empty> {
-  object DR1 extends Object {
-    ...
-    def foo[@miniboxed T](t: T): Unit = println(t.toString());
-    def foo_n_J[T](T_TypeTag: Byte, t: T @storage[Long]): Unit = println(marker_minibox2box[T, Long](t).toString())
+  object DR2 extends Object {
+    def foo[@miniboxed T](t: T): Unit = 
+      println(t.toString());
+    def foo_n_J[T](T_TypeTag: Byte, t: T @storage[Long]): Unit = 
+      println(t.toString());
+    DR2.this.foo_n_J[Double](8, 2.71)
   }
 }
 
-[[syntax trees at end of            minibox-commit]] // DR1.scala
+[[syntax trees at end of            minibox-coerce]] // DR2.scala
 package <empty> {
-  object DR1 extends Object {
-    ...
-    def foo[@miniboxed T](t: T): Unit = scala.this.Predef.println(t.toString());
-    def foo_n_J[T](T_TypeTag: Byte, t: Long): Unit = println(MiniboxDispatch.mboxed_toString(t, T_TypeTag))
+  object DR2 extends Object {
+    def foo[@miniboxed T](t: T): Unit = 
+      println(t.toString());
+    def foo_n_J[T](T_TypeTag: Byte, t: T @storage[Long]): Unit = 
+      println(marker_minibox2box[T, Long](t).toString());
+    DR2.this.foo_n_J[Double](8, marker_box2minibox[Double, Long](2.71))
+  }
+}
+
+[[syntax trees at end of            minibox-commit]] // DR2.scala
+package <empty> {
+  object DR2 extends Object {
+    def foo[@miniboxed T](t: T): Unit = 
+      println(t.toString());
+    def foo_n_J[T](T_TypeTag: Byte, t: Long): Unit = 
+      println(MiniboxDispatch.mboxed_toString(t, T_TypeTag));
+    DR2.this.foo_n_J[Double](8, MiniboxConversions.this.double2minibox(2.71))
   }
 }
 ```
-It is now clear that miniboxing works in three steps:
- 
- * `minibox-inject` duplicates the method and adds the `@storage[Long]` annotation to types that need to be later transformed into `Long`
- * `minibox-coerce` introduces explicit coercions such as `marker_minibox2box[T, Long]` 
- * which the `minibox-commit` phase rewrites to `MiniboxDispatch.mboxed_toString` which is an optimized `to_String` implementation.
 
-So far, this example has shown that miniboxing is indeed structured according to the Data Representation Mechanism, into three phases, which gradually introduce and interpret conversions between different representations.
+In our example, the receiver of the `toString` method call is a value with type `T @storage[Long]`. Since changing the representation will also affect the semantics of methods called on a miniboxed value, the data representation mechanism will automatically introduce a coercion to the boxed representation, which can handle method calls. This can be seen in the `foo_n_J` method translation in the `minibox-coerce phase`:
+```scala
+  def foo_n_J[T](T_TypeTag: Byte, t: T @storage[Long]): Unit = 
+    println(marker_minibox2box[T, Long](t).toString());
+```
+
+What is even more interesting is what happens in the `minibox-commit` phase:
+
+```
+  def foo_n_J[T](T_TypeTag: Byte, t: Long): Unit = 
+    println(MiniboxDispatch.mboxed_toString(t, T_TypeTag));
+```
+
+Instead of boxing the value using a `miniboxToBox` and calling `toString` on the boxed value, the miniboxing plugin short-circuited this by having a special method for this, `mboxed_toString`, which does not require boxing at all. This is critical to obtaining good performance in the case of arrays of miniboxed values, as was discussed in the original [Miniboxing paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-07-oopsla-preprint.pdf).
+
+### Advanced miniboxing data representation
+
+One thing you probably noticed is that the annotated type is `T @storage[Long]`. Why explicitly put `Long`, the storage type, in the annotation? Could it be because... Yes, miniboxing can work with multiple storage types:
+
+```
+$ mb-scalac C.scala -Xprint:minibox-inject -P:minibox:two-way
+[[syntax trees at end of            minibox-inject]] // C.scala
+package <empty> {
+  abstract trait C[@miniboxed T] extends Object {
+    def t(): T;
+    def t_D(T_TypeTag: Byte): T @storage[Double];
+    def t_J(T_TypeTag: Byte): T @storage[Long]
+  };
+  class C_D[Tsp] extends Object with C[Tsp] {
+    private[this] val C_D|T_TypeTag: Byte = _;
+    private[this] val t: Tsp @storage[Double] = _;
+    def t(): Tsp = C_D.this.t_D(C_D.this.C_D|T_TypeTag);
+    def t_D(T_TypeTag: Byte): Tsp @storage[Double] = C_D.this.t;
+    def t_J(T_TypeTag: Byte): Tsp @storage[Long] = C_D.this.t_D(T_TypeTag)
+  };
+  class C_J[Tsp] extends Object with C[Tsp] {
+    private[this] val C_J|T_TypeTag: Byte = _;
+    private[this] val t: Tsp @storage[Long] = _;
+    def t(): Tsp = C_J.this.t_J(C_J.this.C_J|T_TypeTag);
+    def t_D(T_TypeTag: Byte): Tsp @storage[Double] = C_J.this.t_J(T_TypeTag);
+    def t_J(T_TypeTag: Byte): Tsp @storage[Long] = C_J.this.t
+  };
+  class C_L[Tsp] extends Object with C[Tsp] {
+    private[this] val t: Tsp = _;
+    def t(): Tsp = C_L.this.t;
+    def t_D(T_TypeTag: Byte): Tsp @storage[Double] = C_L.this.t();
+    def t_J(T_TypeTag: Byte): Tsp @storage[Long] = C_L.this.t()
+  }
+}
+```
+The `-P:minibox:two-way` argument instructs the miniboxing plugin to use three encodings: generic, encoded in long and encoded in double. We won't go into the [technical details of why this is important](https://groups.google.com/forum/#!topic/scala-debate/ebPyzQYfRXU), but having double as a variant increases performance by at least 50% when using floating-point numbers.
+
+The most interesting part in this translation is how the miniboxed class `C_D` handles converting from one representation to another in the `t_J` getter. In the injection phase, `T`, `T @storage[Long]` and `T @storage[Double]` are all compatible:
+```scala
+  class C_D[Tsp] extends Object with C[Tsp] {
+    private[this] val C_D|T_TypeTag: Byte = _;
+    private[this] val t: Tsp @storage[Double] = _;
+    def t(): Tsp = C_D.this.t_D(C_D.this.C_D|T_TypeTag);
+    def t_D(T_TypeTag: Byte): Tsp @storage[Double] = C_D.this.t;
+    def t_J(T_TypeTag: Byte): Tsp @storage[Long] = C_D.this.t_D(T_TypeTag)
+  };
+```
+
+In the `minibox-coerce` phase, there is a new coercion added, `marker_minibox2minibox`, which can convert between different storage types:
+
+```scala
+  class C_D[Tsp] extends Object with C[Tsp] {
+    private[this] val C_D|T_TypeTag: Byte = _;
+    private[this] val t: Tsp @storage[Double] = _;
+    def t(): Tsp = marker_minibox2box[Tsp, Double](C_D.this.t_D(C_D.this.C_D|T_TypeTag));
+    def t_D(T_TypeTag: Byte): Tsp @storage[Double] = C_D.this.t;
+    def t_J(T_TypeTag: Byte): Tsp @storage[Long] = marker_minibox2minibox[Tsp, Double, Long](C_D.this.t_D(T_TypeTag))
+  };
+```
+
+The `marker_minibox2minibox` contains all the necessary type information in its type arguments: `marker_minibox2minibox[Tsp, Double, Long](...)`. The type first argument is the boxed argument while the next two are the initial representation and the desired representation. This gives the next phase, `minibox-commit` all the information necessary for transforming the tree:
+
+```scala
+  class C_D[Tsp] extends Object with C[Tsp] {
+    private[this] val C_D|T_TypeTag: Byte = _;
+    private[this] val t: Double = _;
+    def t(): Tsp = MiniboxConversionsDouble.minibox2box[Tsp](C_D.this.t_D(C_D.this.C_D|T_TypeTag), C_D.this.C_D|T_TypeTag);
+    def t_D(T_TypeTag: Byte): Double = C_D.this.t;
+    def t_J(T_TypeTag: Byte): Long = MiniboxConversions.unreachableConversion[Nothing]("Double", "Long")
+  };
+```
+
+The `minibox-commit` phase translates the `marker_minibox2minibox` to `MiniboxConversions.unreachableConversion`. This translation is correct as the set of primitive types that are encoded into `Long` and into `Double` are disjunctive. This means there is no primitive type that could be encoded using both `Long` and `Double` at the same time, thus, there is no need for such a conversion. Still, the data representation mechanism is flexible enough to accommodate this use case too.
+
+### Conclusion
+
+We have shown how the miniboxing transformation uses the data representation transformation mechanism to add one or two alternative representations for the boxed primitives. The next chapter, [macrobenchmarks](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Macrobenchmarks) will show how well the effort of miniboxing classes pays off.
 
 ### Next Steps
 
