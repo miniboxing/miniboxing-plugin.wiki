@@ -6,7 +6,7 @@ We will not describe the patterns used in collections in this page, nor how mini
 
 The results for the miniboxing transformation are stored on the website. Instead of pasting the results and the benchmark in the wiki, we would like to direct the reader to [the `scala-miniboxing.org` website](http://scala-miniboxing.org/benchmarks.html) to consult the benchmark results.
 
-# Reproducing the macrobenchmarks
+### Reproducing the macrobenchmarks
 
 Reproducing the macrobenchmark numbers in the [DRT virtual machine](https://github.com/miniboxing/miniboxing-plugin/wiki/Try-|-DRT-Demo-Virtual-Machine) requires a series of tweaks to the testing infrastructure, to account for the very noisy environment:
 
