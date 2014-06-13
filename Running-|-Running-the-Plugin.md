@@ -1,10 +1,10 @@
 **Note:** This description corresponds to the version of the Miniboxing plugin in the [DRT Virtual Machine](https://github.com/miniboxing/miniboxing-plugin/wiki/Try-|-DRT-Demo-Virtual-Machine). In the virtual machine, the minibooxing plugin is installed in `~/Workspace/miniboxing-plugin`. 
 
-The following introduction requires some familiarity with erased generics and specialization, which you can get by skimming through [this presentation](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-08-miniboxing-dslab.pdf).
+The following introduction requires some familiarity with erased generics and specialization, which you can get by skimming through [this presentation](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-08-miniboxing-dslab.pdf). The full description of the Miniboxing transformation is given in a [OOPSLA'13 paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-07-oopsla-preprint.pdf?raw=true).
 
 To start, please launch the `Terminal` form the `Links` directory on the desktop. The terminal allows you to access the `mb-scalac` and `mb-scala` scripts, which are the equivalents of `scalac` and `scala` with the miniboxing plugin activated. 
 
-When you start the `Terminal`, you should be able to fire up all of `scalac` (the scala compiler) and `scala` (the scala interpreter and executor) and their miniboxing-enabled counterparts:
+When you start the `Terminal`, you should be able to fire up `scalac` (the scala compiler), `scala` (the scala interpreter and executor) and their miniboxing-enabled counterparts:
 ```bash
 acc@acc-vm:~$ scala # same for mb-scala, you won't notice the difference
 Welcome to Scala version 2.11.1 (OpenJDK Client VM, Java 1.7.0_09).
@@ -34,7 +34,7 @@ acc@acc-vm:~$ cd ~/Workspace/miniboxing-plugin/sandbox
 acc@acc-vm:~/Workspace/miniboxing-plugin/sandbox$ 
 ```
 
-Now use your favorite editor to imput the followning code in a file named `C.scala`:
+Now use your favorite editor to input the following code in a file named `C.scala`:
 ```scala
 class C[@miniboxed T](val t: T)
 ```
@@ -68,7 +68,7 @@ Specializing class C...
   }
 ```
 
-Here we see the interface `C[T]`, which is the top class and its two miniboxed variants, `C_J` for primitive types and `C_L` for reference types. One can easily spot a difference between the two: in `C_J` there are two fields, `t` of type `Tsp @storage[Long]` and `T_TypeTag` of type Byte. These correspond to the miniboxed value. As we will see later, `Tsp @storage[Long]` will be later transformed into `Long`. On the other hand, `C_L` only contains a reference of type `Tsp`. In the attached comments, we can see exactly what each member is supposed to do. This comes from the way the specialization (and miniboxing) transformations work: they first record the metadata for the transformation and only later they perform the actual tree rewriting. But making sense of this metadata can be tricky: in each class we have two members called t. To overcome this, we can use the `-uniqid` option, which assigns a unique id to each symbol:
+Here we see the interface `C[T]`, which is the top of the hierarchy and its two miniboxed variants, `C_J` for primitive types and `C_L` for reference types. One can easily spot a difference between the two: in `C_J` there are two fields, `t` of type `Tsp @storage[Long]` and `T_TypeTag` of type Byte. These correspond to the miniboxed value. As we will see later, `Tsp @storage[Long]` will be further transformed to `Long`. On the other hand, `C_L` only contains a reference of type `Tsp`. In the attached comments, we can see exactly what each member is supposed to do. This comes from the way the specialization and miniboxing transformations work: they first record the metadata for the transformation and only later perform the actual tree rewriting. But making sense of this metadata can be tricky: in each class we have two members called t. To overcome this, we can use the `-uniqid` option, which assigns a unique id to each symbol:
 
 ```scala
 $ mb-scalac -P:minibox:log C.scala -uniqid
@@ -98,7 +98,7 @@ Specializing class C#7762...
   }
 ```
 
-With `-uniqid`, references became more explicit: each symbol in the compiler receives a unique id which is displayed after its name. Now we can see exactly which name refers to which symbol. So far, we have the two classes and we can see both define `t` and `t_J`. In the primitive type class `C_J`, `def t_J` is a getter for the miniboxed value and `def t` is a forwarder which boxes. In the other class, `C_L` we have `def t` as a getter while `def t_J` does unboxing. We will see this pattern recurring many times in the transformation.
+With `-uniqid`, references became explicit: each symbol in the compiler receives a unique id which is displayed after its name. Now we can see exactly which name refers to which symbol. So far, we have the two classes and we can see both define `t` and `t_J`. In the primitive type class `C_J`, `def t_J` is a getter for the miniboxed value and `def t` is a forwarder which boxes. In the other class, `C_L` we have `def t` as a getter while `def t_J` does unboxing. We will see this pattern recurring many times in the transformation.
 
 So far we've seen the metadata, which miniboxing displays for us when adding the `-P:minibox:log` argument. But we might also want to see the intermediate representation, which is build based on the metadata. To do so, we use `-Xprint:minibox-inject`:
 
@@ -162,9 +162,11 @@ package <empty> {
   }
 }
 ```
-This will be dicussed in detail in a [more advanced tutorial](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Data-Representation).
+This will be presented in detail in a [more advanced tutorial](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Data-Representation).
 
-You probably noticed the calls to `MiniboxConversions.this.box2minibox` and its reverse, `MiniboxConversions.this.minibox2box`. These convert from one representation to the other. The compiler flags you may be interested in are:
+You probably noticed the calls to `MiniboxConversions.this.box2minibox` and its reverse, `MiniboxConversions.this.minibox2box`. These convert from one representation to the other, meaning from a miniboxed value (stored as a long integer) to its actual boxed value.
+
+The compiler flags you may be interested in are:
 ```
   -Xshow-phases                show the compiler phases (notice how mb-scalac includes minibox while scalac does not)
   -Xprint:<phase>              print trees at the end of <phase>
@@ -176,7 +178,7 @@ You probably noticed the calls to `MiniboxConversions.this.box2minibox` and its 
 
 ### Second Program
 
-Let us run a program that is transformed using miniboxing:
+Let us now prepare a program that is transformed using miniboxing and we can execute (in a file called `MBme.scala`:
 
 ```scala
 class MBme[@miniboxed U, @miniboxed V] {
@@ -192,15 +194,18 @@ object Test {
   }
 }
 ```
+
 Compile the file with:
 ```
   mb-scalac MBme.scala
 ```
+
 And run the Test class with:
 ```
   mb-scala Test
 ```
-Expected output:
+
+The output is:
 ```
 class MBme_JJ
 class MBme_JL
@@ -208,7 +213,7 @@ class MBme_LJ
 class MBme_LL
 ```
 
-As expected, the miniboxing plugin used the most specific variants of the class for each of the instantiations.
+As expected, the miniboxing plugin used the most specific variants of the class for each of the instantiations. A more in-depth tutorial of using miniboxing plugin is [available on the `scala-miniboxing.org` website](http://scala-miniboxing.org/tutorial.html), but this tutorial will now steer towards the data representation transformations in miniboxing.
 
 ### Next Steps
 
