@@ -68,7 +68,7 @@ Starting specialized benchmark. Lay back, it might take a few minutes to stabili
   SpecializedBenchmark$.Least Squares Method with List[Double]: Parameters(size -> 500000)    :   72.84730
 [info] Passed: Total 0, Failed 0, Errors 0, Passed 0
 ```
-We tested the same exact flags directly on a laptop machine and obtaines:
+We tested the same exact benchmark on the host laptop machine and obtained:
 ```text
 $ sbt miniboxing-lib-bench/test
 [info] Loading project definition from /mnt/data1/Work/Workspace/dev/miniboxing-plugin/project
