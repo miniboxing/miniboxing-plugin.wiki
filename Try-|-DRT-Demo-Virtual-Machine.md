@@ -12,7 +12,7 @@ The virtual machine comes with the three projects pre-installed. You can use the
 
 **Please note that what the [Unifiying Data Representation Transformations paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2014-03-ldl-draft.pdf?raw=true) calls the `convert phase` is called `coerce phase` in the plugin implementation and in the descriptions. The name will be updated in a future update of the paper contents.**
 
-The following points will guide you to quickly validate the artifact descriptions from the paper:
+The following points will guide you to quickly validate the artifact descriptions from the paper. The descriptions also give the output of the commands, so they are self-contained. Yet, we kindly ask readers to poke around, try different examples and see how they work independently of the descriptions:
 
  * the miniboxing plugin
    * [getting started with a few simple transformations](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Running-the-Plugin)
