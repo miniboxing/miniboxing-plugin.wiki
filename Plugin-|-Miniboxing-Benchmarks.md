@@ -1,4 +1,4 @@
-**TODO** More information may be added later.
+Please see [this page for more details](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Benchmark-Numbers).
 
 Source location: [tests/benchmarks](https://github.com/miniboxing/miniboxing-plugin/tree/wip/tests/benchmarks/src/miniboxing/benchmarks)
 
