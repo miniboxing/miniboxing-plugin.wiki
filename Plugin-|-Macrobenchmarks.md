@@ -1,4 +1,4 @@
-**TODO** More information may be added later.
+Please see [this page for more details](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Macrobenchmarks) or the [scala-miniboxing.org website](http://scala-miniboxing.org/benchmarks.html).
 
 Source location: [tests/lib-bench](https://github.com/miniboxing/miniboxing-plugin/tree/wip/tests/lib-bench)
 
