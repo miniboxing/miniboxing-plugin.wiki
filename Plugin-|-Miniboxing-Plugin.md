@@ -1,4 +1,4 @@
-**TODO**: More information may be added later.
+Please see [this page for more details](https://github.com/miniboxing/miniboxing-plugin/wiki/Try-%7C-DRT-Demo-Virtual-Machine).
 
 Source location: [components/plugin](https://github.com/miniboxing/miniboxing-plugin/tree/wip/components/plugin)
 
