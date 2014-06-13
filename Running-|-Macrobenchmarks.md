@@ -123,7 +123,7 @@ Starting specialized benchmark. Lay back, it might take a few minutes to stabili
 
 # Conclusion
 
-We have presented the macrobenchmarks we have done on the miniboxing plugin, which show speedups of 1.2x-10x for different setups. We also obtain better speedups compared to the specialization transformation, which is loses optimality when dealing with complex language features.
+We have presented the macrobenchmarks we have done on the miniboxing plugin, which show speedups of 10 to 60% for different setups. We also obtain better speedups compared to the specialization transformation, which is loses optimality when dealing with complex language features.
 
 In the early stages of the project, we also ran [**microbenchmarks for miniboxing**](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Benchmark-Numbers) that allowed us to converge on the code patterns that the miniboxing plugin currently generates.
 
