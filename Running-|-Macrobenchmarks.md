@@ -67,7 +67,6 @@ Starting specialized benchmark. Lay back, it might take a few minutes to stabili
   SpecializedBenchmark$.Least Squares Method with List[Double]: Parameters(size -> 400000)    :   57.78390
   SpecializedBenchmark$.Least Squares Method with List[Double]: Parameters(size -> 500000)    :   72.84730
 [info] Passed: Total 0, Failed 0, Errors 0, Passed 0
-[success] Total time: 368 s, completed Jun 13, 2014 4:55:54 PM
 ```
 We tested the same exact flags directly on a laptop machine and obtaines:
 ```text
@@ -93,7 +92,33 @@ Starting specialized benchmark. Lay back, it might take a few minutes to stabili
   SpecializedBenchmark$.Least Squares Method with List[Double]: Parameters(size -> 400000)    :   68.55251
   SpecializedBenchmark$.Least Squares Method with List[Double]: Parameters(size -> 500000)    :   85.10621
 [info] Passed: Total 0, Failed 0, Errors 0, Passed 0
-[success] Total time: 529 s, completed Jun 13, 2014 5:18:43 PM
+```
+On the server we use for benchmarking (4-core i7-4770 CPU @ 3.40GHz, 32GB RAM, JVM version 1.8.0_05) we obtained the following results:
+
+```
+$ sbt miniboxing-lib-bench/test
+Java HotSpot(TM) 64-Bit Server VM warning: ignoring option MaxPermSize=384m; support was removed in 8.0
+[info] Loading project definition from /localhome/agenet/workspace/dev/miniboxing-plugin/project
+[info] Set current project to miniboxing (in build file:/localhome/agenet/workspace/dev/miniboxing-plugin/)
+Starting miniboxed benchmark. Lay back, it might take a few minutes to stabilize...
+  MiniboxedBenchmark$.Least Squares Method with List[Double]  : Parameters(size -> 100000)    :   15.73296
+  MiniboxedBenchmark$.Least Squares Method with List[Double]  : Parameters(size -> 200000)    :   32.84600
+  MiniboxedBenchmark$.Least Squares Method with List[Double]  : Parameters(size -> 300000)    :   50.41975
+  MiniboxedBenchmark$.Least Squares Method with List[Double]  : Parameters(size -> 400000)    :   67.17152
+  MiniboxedBenchmark$.Least Squares Method with List[Double]  : Parameters(size -> 500000)    :   84.56246
+Starting generic benchmark. Lay back, it might take a few minutes to stabilize...
+  GenericBenchmark$.Least Squares Method with List[Double]    : Parameters(size -> 100000)    :   27.99638
+  GenericBenchmark$.Least Squares Method with List[Double]    : Parameters(size -> 200000)    :   55.52710
+  GenericBenchmark$.Least Squares Method with List[Double]    : Parameters(size -> 300000)    :   83.30517
+  GenericBenchmark$.Least Squares Method with List[Double]    : Parameters(size -> 400000)    :  111.65736
+  GenericBenchmark$.Least Squares Method with List[Double]    : Parameters(size -> 500000)    :  137.92301
+Starting specialized benchmark. Lay back, it might take a few minutes to stabilize...
+  SpecializedBenchmark$.Least Squares Method with List[Double]: Parameters(size -> 100000)    :   27.37729
+  SpecializedBenchmark$.Least Squares Method with List[Double]: Parameters(size -> 200000)    :   54.72231
+  SpecializedBenchmark$.Least Squares Method with List[Double]: Parameters(size -> 300000)    :   80.81345
+  SpecializedBenchmark$.Least Squares Method with List[Double]: Parameters(size -> 400000)    :  108.65019
+  SpecializedBenchmark$.Least Squares Method with List[Double]: Parameters(size -> 500000)    :  135.81562
+[info] Passed: Total 0, Failed 0, Errors 0, Passed 0
 ```
 
 # Conclusion
