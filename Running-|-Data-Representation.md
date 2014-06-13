@@ -29,7 +29,7 @@ Here we see the main three phases introduced by the miniboxing plugin (there are
 
 ### Miniboxing and Subtyping
 
-This sounds like a lot of work for an otherwise trivial task: transforming a type `T` to `Long`. To see why this is necessary, let us take an example:
+Having three transformation phases sounds like a lot of work for an otherwise trivial task: transforming a type parameter `T` to `Long`. To see why this is necessary, let us take an example:
 
 ```scala
 object DR1 extends App {
@@ -43,7 +43,7 @@ object DR1 extends App {
 
 Compiling this code will produce two versions of the method: `foo`, the generic variant and `foo_n_J`, that encodes primitive types in a long integer. The last call in the object, to `foo(3.24)` will be rewritten to use `foo_n_J`.
 
-Yet, the more interesting part is how the `val a: Any = t` statement is translated. If we simply replace `T` by `Long`, a call to `foo` would not print `3.14` as expected, but the long integer encoding of the floating-point number `3.14`. The difference stems from the interaction between the miniboxed data representation and subtyping, which occurs when assigning a miniboxed value, encoded as a long integer, to the top type in the Scala type system, `Any`. Since `Long` is a subtype of `Any` a simple transformation would produce incorrect results.
+Yet, the more interesting part is how the `val a: Any = t` statement is translated. If we simply replace `T` by `Long`, a call to `foo` would not print `3.14` as expected, but the long integer encoding of the floating-point number `3.14`. This issue stems from the interaction between the miniboxed data representation and subtyping, which occurs when assigning the miniboxed value `t`, encoded as a long integer, to the value `a`, which is of type `Any`, the top type in the Scala type system. Since `Long` is a subtype of `Any` a naive transformation would produce incorrect results and would not be caught by the type system.
 
 Let us see how the miniboxing transformation handles this case (output simplified for readability):
 
@@ -107,13 +107,13 @@ package <empty> {
 }
 ```
 
-The first phase, `minibox-inject` creates the two versions of `foo` and redirects the call `foo(3.14)` to `foo_n_J(DOUBLE, 3.14)`. At this point in the transformation, the signature of `foo_n_J` includes `T @storage[Long]`. This annotation signals that the type will be later represented as a long integer, but, at this stage, remains a generic type `T`. Therefore the code `val a: Any = t` is still correct, since `T @storage[Long]` is compatible to `Any`, the top type in the Scala hierarchy. So far so good...
+The first phase, `minibox-inject` creates the a second version of the `foo` method, named `foo_n_J`, which will be transformed to use the miniboxing data representation. It also redirects the call `foo(3.14)` to `foo_n_J(DOUBLE, 3.14)`. At this point in the transformation, the signature of `foo_n_J` includes `T @storage[Long]`. This annotation signals that the type will be later represented as a long integer, but, at this stage, remains a generic type `T`. Therefore the code `val a: Any = t` is still correct, since `T @storage[Long]` is compatible to `T`, which in turn is a subtype of `Any`. So far so good...
 
-But the `minibox-coerce` phase makes annotated types incompatible with their direct counterparts, which, in turn, requires the introduction of explicit coercions between the two. Specifically, the code `val a: Any = t` is rewritten to `val a: Any = marker_minibox2box[T, Long](t)`, since at this stage of the transformation, `T @storage[Long]` is no longer a subtype of `Any`, which is not annotated. As the name suggests, the coercion introduced at this point is a marker, not the final coercion.
+But the `minibox-coerce` phase makes `@storage[...]` annotated types incompatible with their direct counterparts, which, in turn, requires the introduction of explicit coercions. Specifically, the code `val a: Any = t` is rewritten to `val a: Any = marker_minibox2box[T, Long](t)`, since at this stage of the transformation, `T @storage[Long]` is no longer a subtype of `Any`, which is not annotated. As the name suggests, the coercion introduced at this point is a marker, not the final coercion.
 
 The `minibox-commit` phase commits to the actual alternative representation, which, in this case, is `Long`. The signature of `foo_n_J` becomes `def foo_n_J[T](T_TypeTag: Byte, t: Long)` and the marker coercion is replaced by `MiniboxConversions.minibox2box[T](t, T_TypeTag)`.
 
-This three stage-transformation allows the miniboxing plugin to robustly, correctly and optimally transform any code, from simple examples to very complex library collection code, which uses all the language features, such as higher-kinded types, closures and implicits.
+This three stage-transformation allows the miniboxing plugin to robustly, correctly and optimally transform any code, from simple examples to [very complex library collection code](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2014-04-miniboxing-scala-collections.pdf?raw=true), which uses all the language features, such as higher-kinded types, closures and implicits.
 
 ### Miniboxing and Object-oriented dispatch
 
@@ -193,7 +193,7 @@ Instead of boxing the value using a `miniboxToBox` and calling `toString` on the
 
 ### Advanced miniboxing data representation
 
-One thing you probably noticed is that the annotated type is `T @storage[Long]`. Why explicitly put `Long`, the storage type, in the annotation? Could it be because... Yes, miniboxing can work with multiple storage types:
+One thing you probably noticed is that the annotated type is `T @storage[Long]`. Why explicitly put `Long`, the storage type, in the annotation? Could it be because?... Yes, miniboxing can work with multiple storage types:
 
 ```
 $ mb-scalac C.scala -Xprint:minibox-inject -P:minibox:two-way
@@ -251,7 +251,7 @@ In the `minibox-coerce` phase, there is a new coercion added, `marker_minibox2mi
   };
 ```
 
-The `marker_minibox2minibox` contains all the necessary type information in its type arguments: `marker_minibox2minibox[Tsp, Double, Long](...)`. The type first argument is the boxed argument while the next two are the initial representation and the desired representation. This gives the next phase, `minibox-commit` all the information necessary for transforming the tree:
+The `marker_minibox2minibox` contains all the necessary type information in its type arguments: `marker_minibox2minibox[Tsp, Double, Long](...)`. The type first argument is the boxed type while the next two are the initial representation and the desired representation. This gives the next phase, `minibox-commit` all the information necessary for transforming the tree:
 
 ```scala
   class C_D[Tsp] extends Object with C[Tsp] {
@@ -263,7 +263,7 @@ The `marker_minibox2minibox` contains all the necessary type information in its 
   };
 ```
 
-The `minibox-commit` phase translates the `marker_minibox2minibox` to `MiniboxConversions.unreachableConversion`. This translation is correct as the set of primitive types that are encoded into `Long` and into `Double` are disjunctive. This means there is no primitive type that could be encoded using both `Long` and `Double` at the same time, thus, there is no need for such a conversion. Still, the data representation mechanism is flexible enough to accommodate this use case too.
+Surprisingly, the `minibox-commit` phase translates the `marker_minibox2minibox` to `MiniboxConversions.unreachableConversion`. This translation is correct as the set of primitive types that are encoded into `Long` and into `Double` do not overlap. This means there is no primitive type that could be encoded using both `Long` and `Double` at the same time, thus, there is no need for such a conversion. Still, the data representation mechanism is flexible enough to accommodate this use case too.
 
 ### Conclusion
 
