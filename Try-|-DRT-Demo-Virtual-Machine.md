@@ -10,7 +10,7 @@ This virtual machine contains the tree artifacts in the described in the paper, 
 
 The virtual machine comes with the three projects pre-installed. You can use the Scala compliler with the corresponging plugin by invoking `mb-scalac`, `va-scalac` and `st-scalac` in any directory in the virtual machine. Futhermore, benchmarks for the three plugins are available in the virtual machine, along with Eclipse projects that allow quickly browsing the source code. 
 
-**Please note that what the [Unifiying Data Representation Transformations paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2014-03-ldl-draft.pdf?raw=true) calls the `convert phase` is called `coerce phase` in the plugin implementation and in the descriptions. The name will be updated in a future update of the paper contents.**
+**Please note that what the [Unifiying Data Representation Transformations paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2014-03-ldl-draft.pdf?raw=true) calls the `convert phase` is called `coerce phase` in the plugin implementation and in the descriptions. The name will be updated in a future update of the paper.**
 
 The following points will guide you to quickly validate the artifact descriptions from the paper. The descriptions also give the output of the commands, so they are self-contained. Yet, we kindly ask readers to poke around, try different examples and see how they work independently of the descriptions:
 
