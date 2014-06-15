@@ -20,7 +20,10 @@ The following points will guide you to quickly validate the artifact description
    * [benchmarking the miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Macrobenchmarks) and [running the test suite](https://github.com/miniboxing/miniboxing-plugin/wiki/Plugin-|-Miniboxing-Tests)
    * [exploring the source code of the miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Exploring-in-Eclipse)
  * the value class plugin (internal name *valium*)
-   * coming soon!
+   * [introduction to the value classes and the plugin](https://github.com/miniboxing/value-plugin/wiki/Introduction)
+   * [transformation description](https://github.com/miniboxing/value-plugin/wiki/Transformation)
+   * [benchmarking the plugin](https://github.com/miniboxing/value-plugin/wiki/Benchmarks)
+   * [exploring the source code](https://github.com/miniboxing/value-plugin/wiki/Source-Code)
  * the staging plugin (internal name *stagium*)
    * coming soon!
 
