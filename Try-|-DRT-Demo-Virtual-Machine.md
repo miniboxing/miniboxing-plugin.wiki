@@ -30,4 +30,5 @@ The following points will guide you to quickly validate the artifact description
    * [exploring the plugin](https://github.com/miniboxing/staging-plugin/wiki/Exploration)
    * [running the test suite](https://github.com/miniboxing/staging-plugin/wiki/Test%20Suite)
    * [exploring the source code](https://github.com/miniboxing/staging-plugin/wiki/Source%20Code)
+
 **Note:** This virtual machine supersedes the earlier [Miniboxing Virtual Machine](https://github.com/miniboxing/miniboxing-plugin/wiki/Try-|-Miniboxing-Virtual-Machine), which contains a very early version of the miniboxing plugin and corresponds to the [Miniboxing OOPSLA'13 paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2013-07-oopsla-preprint.pdf?raw=true).
