@@ -17,12 +17,12 @@ The following points will guide you to quickly validate the artifact description
  * the miniboxing plugin
    * [getting started with a few simple transformations](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Running-the-Plugin)
    * [running advanced transformations with data representation conversions](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Data-Representation)
-   * [benchmarking the miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Macrobenchmarks) and [running the test suite](https://github.com/miniboxing/miniboxing-plugin/wiki/Plugin-|-Miniboxing-Tests)
+   * [benchmarking the transformed code](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Macrobenchmarks) and [running the test suite](https://github.com/miniboxing/miniboxing-plugin/wiki/Plugin-|-Miniboxing-Tests)
    * [exploring the source code of the miniboxing plugin](https://github.com/miniboxing/miniboxing-plugin/wiki/Running-|-Exploring-in-Eclipse)
  * the value class plugin (internal name *valium*)
    * [introduction to the value classes and the plugin](https://github.com/miniboxing/value-plugin/wiki/Introduction)
    * [transformation description](https://github.com/miniboxing/value-plugin/wiki/Transformation)
-   * [benchmarking the plugin](https://github.com/miniboxing/value-plugin/wiki/Benchmarks)
+   * [benchmarking the transformed code](https://github.com/miniboxing/value-plugin/wiki/Benchmarks) and [running the test suite](https://github.com/miniboxing/value-plugin/wiki/Test-Suite)
    * [exploring the source code](https://github.com/miniboxing/value-plugin/wiki/Source-Code)
  * the staging plugin (internal name *stagium*)
    * coming soon!
