@@ -1,6 +1,6 @@
 <img src="http://scala-miniboxing.org/mbox2-thumbnail.png" alt="Miniboxing Logo" align="left">
 
-This page accompanies the [**Data Representation Transformation virtual machine**](http://chara.epfl.ch/~ureche/DRT-VM.tar.gz) ([alternative download here](chara.epfl.ch/~ureche/DRT-VM.tar.gz), `sha1sum: e999a2b3...`, 2.5GB archive, 6GB virtual machine, 4GB of RAM necessary, created with [VMWare Player](https://my.vmware.com/web/vmware/free#desktop_end_user_computing/vmware_player/6_0)) which supplements the [Unifiying Data Representation Transformations paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2014-03-ldl-draft.pdf?raw=true). 
+This page accompanies the [**Data Representation Transformation virtual machine**](http://chara.epfl.ch/~ureche/DRT-VM.tar.gz) ([alternative download here](https://www.dropbox.com/s/phxv9jefraagr2a/DRT-VM.tar.gz), `sha1sum: e999a2b3...`, 2.5GB archive, 6GB virtual machine, 4GB of RAM necessary, created with [VMWare Player](https://my.vmware.com/web/vmware/free#desktop_end_user_computing/vmware_player/6_0)) which supplements the [Unifiying Data Representation Transformations paper](https://github.com/miniboxing/miniboxing-plugin/blob/wip/docs/2014-03-ldl-draft.pdf?raw=true). 
 
 This virtual machine contains the tree artifacts in the described in the paper, namely:
 
