@@ -100,16 +100,56 @@ $ sbt miniboxing-tests/test
 [info] Test miniboxing.infrastructure.TestSuite.testCompileOutput started
 Picking tests from: /mnt/data1/Work/Workspace/dev/miniboxing-plugin/tests/correctness/../../components/plugin/target/scala-2.11
 Picking tests from: /mnt/data1/Work/Workspace/dev/miniboxing-plugin/tests/correctness/resources/miniboxing/tests/compile
+Compiling SI-6223.scala                                                ... [ OK ]
 Compiling collections-2way.scala                                       ... [ OK ]
 Compiling collections-no-spec.scala                                    ... [ OK ]
 Compiling collections.scala                                            ... [ OK ]
 Compiling gh-bug-1.scala                                               ... [ OK ]
 Compiling gh-bug-102.scala                                             ... [ OK ]
+Compiling gh-bug-106.scala                                             ... [ OK ]
+Compiling gh-bug-107.scala                                             ... [ OK ]
 Compiling gh-bug-11.scala                                              ... [ OK ]
+Compiling gh-bug-111.scala                                             ... [ OK ]
+Compiling gh-bug-111b.scala                                            ... [ OK ]
+Compiling gh-bug-112.scala                                             ... [ OK ]
+Compiling gh-bug-113.scala                                             ... [ OK ]
+Compiling gh-bug-116.scala                                             ... [ OK ]
+Compiling gh-bug-117.scala                                             ... [ OK ]
+Compiling gh-bug-118.scala                                             ... [ OK ]
+Compiling gh-bug-120.scala                                             ... [ OK ]
+Compiling gh-bug-122.scala                                             ... [ OK ]
+Compiling gh-bug-123d.scala                                            ... [ OK ]
+Compiling gh-bug-123d2.scala                                           ... [ OK ]
+Compiling gh-bug-126.scala                                             ... [ OK ]
+Compiling gh-bug-129.scala                                             ... [ OK ]
+Compiling gh-bug-130-a.scala                                           ... [ OK ]
+Compiling gh-bug-130-b.scala                                           ... [ OK ]
+Compiling gh-bug-130-c.scala                                           ... [ OK ]
+Compiling gh-bug-131.scala                                             ... [ OK ]
+Compiling gh-bug-132.scala                                             ... [ OK ]
+Compiling gh-bug-137-point6.scala                                      ... [ OK ]
+Compiling gh-bug-137-pointX.scala                                      ... [ OK ]
+Compiling gh-bug-137-pointYa.scala                                     ... [ OK ]
+Compiling gh-bug-137-pointYb.scala                                     ... [ OK ]
+Compiling gh-bug-138.scala                                             ... [ OK ]
+Compiling gh-bug-138b.scala                                            ... [ OK ]
+Compiling gh-bug-145.scala                                             ... [ OK ]
+Compiling gh-bug-148-collections.scala                                 ... [ OK ]
+Compiling gh-bug-148.scala                                             ... [ OK ]
+Compiling gh-bug-149.scala                                             ... [ OK ]
+Compiling gh-bug-150-warn-1.scala                                      ... [ OK ]
+Compiling gh-bug-150-warn-2.scala                                      ... [ OK ]
+Compiling gh-bug-150-warn-3.scala                                      ... [ OK ]
+Compiling gh-bug-150-warn-4.scala                                      ... [ OK ]
+Compiling gh-bug-150-warn-5.scala                                      ... [ OK ]
+Compiling gh-bug-150-warn-6.scala                                      ... [ OK ]
+Compiling gh-bug-150.scala                                             ... [ OK ]
+Compiling gh-bug-150b.scala                                            ... [ OK ]
 Compiling gh-bug-18-nested-class-override-1.scala                      ... [ OK ]
 Compiling gh-bug-18-nested-class-override-2.scala                      ... [ OK ]
 Compiling gh-bug-2.scala                                               ... [ OK ]
 Compiling gh-bug-3.scala                                               ... [ OK ]
+Compiling gh-bug-34.scala                                              ... [ OK ]
 Compiling gh-bug-36.scala                                              ... [ OK ]
 Compiling gh-bug-37.scala                                              ... [ OK ]
 Compiling gh-bug-39.scala                                              ... [ OK ]
@@ -178,6 +218,7 @@ Compiling mb_erasure_torture8.scala                                    ... [ OK 
 Compiling mb_erasure_torture9.scala                                    ... [ OK ]
 Compiling mb_inheritance_parents_complex.scala                         ... [ OK ]
 Compiling mb_inheritance_parents_first.scala                           ... [ OK ]
+Compiling mb_inheritance_parents_forth.scala                           ... [ OK ]
 Compiling mb_inheritance_parents_generic.scala                         ... [ OK ]
 Compiling mb_inheritance_parents_partial1.scala                        ... [ OK ]
 Compiling mb_inheritance_parents_partial2.scala                        ... [ OK ]
@@ -228,6 +269,7 @@ Compiling mb_rewire_val.scala                                          ... [ OK 
 Compiling mb_signatures.scala                                          ... [ OK ]
 Compiling mb_spec_hijack_1.scala                                       ... [ OK ]
 Compiling mb_spec_hijack_2.scala                                       ... [ OK ]
+Compiling mb_spec_hijack_3.scala                                       ... [ OK ]
 Compiling mb_spire_1.scala                                             ... [ OK ]
 Compiling mb_spire_10.scala                                            ... [ OK ]
 Compiling mb_spire_11.scala                                            ... [ OK ]
@@ -246,13 +288,17 @@ Compiling mb_super_1.scala                                             ... [ OK 
 Compiling mb_tparams_basic.scala                                       ... [ OK ]
 Compiling mb_tparams_rewire_method.scala                               ... [ OK ]
 Compiling mb_tparams_rewire_new.scala                                  ... [ OK ]
+Compiling spec-interop-func-bridge.scala                               ... [ OK ]
+Compiling spec-interop-func1.scala                                     ... [ OK ]
+Compiling spec-interop-func2.scala                                     ... [ OK ]
+Compiling spec-interop-func3.scala                                     ... [ OK ]
 Compiling tutorial.scala                                               ... [ OK ]
 
-  147 tests ran, all good :)
+  193 tests ran, all good :)
 
-[info] Test run finished: 0 failed, 0 ignored, 1 total, 42.132s
+[info] Test run finished: 0 failed, 0 ignored, 1 total, 53.023s
 [info] Passed: Total 1, Failed 0, Errors 0, Passed 1
-[success] Total time: 43 s, completed Jun 12, 2014 1:07:14 AM
+[success] Total time: 58 s, completed Nov 26, 2014 5:40:29 AM
 ```
 
 ### Next Steps
