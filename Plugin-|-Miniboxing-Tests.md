@@ -10,7 +10,7 @@ Tests check the plugin functionality. The are grouped in:
 
 ### Interesting Tests
 
-Tests are located in [tests/correctness](https://github.com/miniboxing/miniboxing-plugin/tree/wip/tests/correctness/resources/miniboxing/tests/compile). Still, of the approximately 150 tests, some are interesting for showing exactly how the miniboxing transformation works:
+Tests are located in [tests/correctness](https://github.com/miniboxing/miniboxing-plugin/tree/wip/tests/correctness/resources/miniboxing/tests/compile). Still, of the hundreds of tests, some are interesting for showing exactly how the miniboxing transformation works:
 
  * Tests related to rewiring methods, object creations and parents:
     * [`mb_rewire_method.scala`](https://github.com/miniboxing/miniboxing-plugin/blob/wip/tests/correctness/resources/miniboxing/tests/compile/mb_rewire_method.scala) ([check file](https://github.com/miniboxing/miniboxing-plugin/blob/wip/tests/correctness/resources/miniboxing/tests/compile/mb_rewire_method.check))
