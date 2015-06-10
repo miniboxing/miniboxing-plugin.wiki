@@ -1,11 +1,12 @@
-<img src="http://scala-miniboxing.org/mbox2-thumbnail.png" alt="Miniboxing Logo" align="left">
-<br/>
-### Welcome to the miniboxing plugin wiki!
-
-<br/>
 ### We replaced the wiki by the project's website: <br/> <a href="http://scala-miniboxing.org">scala-miniboxing.org</a>
 
 The rest is kept for reference:
+<br/>
+<br/>
+<br/>
+<img src="http://scala-miniboxing.org/mbox2-thumbnail.png" alt="Miniboxing Logo" align="left">
+<br/>
+### Welcome to the miniboxing plugin wiki!
 
 To try the miniboxing plugin, you have three options:
  * [use a snapshot of the miniboxing plugin](wiki/Try-|-Miniboxing---Nightly-Snapshot) to compile your project
