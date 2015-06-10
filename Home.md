@@ -4,7 +4,7 @@
 <br/>
 <br/>
 <br/>
-### We replaced the wiki by the project's website: <br/> <a href="http://scala-miniboxing.org">scala-miniboxing.org</a>
+### We replaced the wiki by the project's website: <br/> <a href="http://scala-miniboxing.org">scala-miniboxing.org</a><br/>The wiki is kept for history's sake:
 
 <br/>
 <br/>
