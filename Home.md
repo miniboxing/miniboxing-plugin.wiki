@@ -2,10 +2,11 @@
 <br/>
 ### Welcome to the miniboxing plugin wiki!
 
-<big>
+<br/><br/>
+<font size="200%">
 We replaced the wiki by the project's website: <br/>
 <a href="http://scala-miniboxing.org">scala-miniboxing.org</a>
-</big>
+</font>
 
 The rest is kept for reference:
 
