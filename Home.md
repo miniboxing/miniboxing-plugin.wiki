@@ -1,6 +1,14 @@
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
+<br/>
 ### We replaced the wiki by the project's website: <br/> <a href="http://scala-miniboxing.org">scala-miniboxing.org</a>
 
-The rest is kept for reference:
+<br/>
+<br/>
+<br/>
 <br/>
 <br/>
 <br/>
