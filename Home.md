@@ -2,6 +2,13 @@
 <br/>
 ### Welcome to the miniboxing plugin wiki!
 
+<big>
+We replaced the wiki by the project's website: <br/>
+<a href="http://scala-miniboxing.org">scala-miniboxing.org</a>
+</big>
+
+The rest is kept for reference:
+
 To try the miniboxing plugin, you have three options:
  * [use a snapshot of the miniboxing plugin](wiki/Try-|-Miniboxing---Nightly-Snapshot) to compile your project
  * [use a virtual machine](wiki/Try-%7C-DRT-Demo-Virtual-Machine) with the project already installed
